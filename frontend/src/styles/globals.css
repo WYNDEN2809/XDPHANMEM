@@ -1,0 +1,6 @@
+/* frontend/src/styles/globals.css — Thiết lập Tailwind directives và biến CSS chủ đề shadcn/ui */
+/* Owner: P5 · Gate: Tuần 1–2 · Trạng thái: skeleton */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
