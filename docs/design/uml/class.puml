@@ -1,0 +1,21 @@
+' docs/design/uml/class.puml — Sơ đồ lớp miền nghiệp vụ SkyInspect
+' Owner: P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+@startuml SkyInspect_Class
+class User
+class Building
+class Wall
+class Inspection
+class Image
+class Detection
+class Report
+class AuditLog
+
+Building "1" *-- "many" Wall
+Wall "1" *-- "many" Inspection
+Inspection "1" *-- "many" Image
+Image "1" *-- "many" Detection
+Inspection "1" *-- "many" Report
+
+' TODO (P1, Tuần 2): Bổ sung thuộc tính, phương thức và thực thể TrackedDefect.
+@enduml
