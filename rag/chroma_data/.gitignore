@@ -1,0 +1,4 @@
+# rag/chroma_data/.gitignore — Không commit dữ liệu vector ChromaDB
+*
+!.gitkeep
+!.gitignore

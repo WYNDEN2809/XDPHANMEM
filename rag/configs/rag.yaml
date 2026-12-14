@@ -1,0 +1,28 @@
+# rag/configs/rag.yaml — Cấu hình cơ sở cho Local RAG pipeline
+# Owner: P4 · Gate: Tuần 2 (khóa thông số ở Tuần 12) · Trạng thái: skeleton
+
+embedding:
+  model: bge-m3
+  similarity_metric: cosine
+
+vector_store:
+  provider: chromadb
+  persist_directory: rag/chroma_data
+  collection_name: skyinspect_kb
+
+retrieval:
+  top_k: 5
+  use_rerank: false # Tùy chọn (Should/Could)
+
+generation:
+  provider: ollama
+  model: qwen2.5:3b
+  quantization: Q4_K_M
+  temperature: 0.1
+  timeout_seconds: 30
+  prompt_version: "v0.1.0"
+
+safety:
+  confidence_tau: 0.70
+  require_verified_for_upsert: true
+  deterministic_severity_rules: true
