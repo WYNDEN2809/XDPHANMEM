@@ -1,0 +1,12 @@
+# ai/.gitignore — Loại trừ ảnh dữ liệu, trọng số mô hình và artifact huấn luyện
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+runs/
+*.pt
+*.pth
+*.onnx
+*.engine
+.ipynb_checkpoints/

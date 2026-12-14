@@ -1,0 +1,2 @@
+# ai/data/splits/train.txt — Danh sách ID ảnh tập huấn luyện (chia theo công trình/tường, KHÔNG commit ảnh)
+# Owner: P3 · Gate: Tuần 2–6 · Trạng thái: skeleton

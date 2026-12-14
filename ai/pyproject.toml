@@ -1,0 +1,28 @@
+# ai/pyproject.toml — Khai báo gói Python cho mô-đun AI Detection (YOLO)
+# Owner: P3 · Gate: Tuần 2–3 · Trạng thái: skeleton
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skyinspect-ai"
+version = "0.1.0"
+description = "SkyInspect YOLO defect detection training, inference, and evaluation"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.10.0",
+    "pillow>=10.4.0",
+    "pyyaml>=6.0.0",
+    # TODO (P3, Tuần 2): Chốt phiên bản torch/ultralytics tương thích CUDA và giấy phép
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]

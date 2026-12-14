@@ -1,0 +1,12 @@
+# ai/configs/train_w1.yaml — Cấu hình tinh chỉnh mốc w1 (bổ sung ảnh thật Đợt 1, Tuần 6)
+# Owner: P3 · Gate: Tuần 6–8 (Cổng 3) · Trạng thái: skeleton
+
+experiment_name: skyinspect_w1_field_batch1
+data_config: ai/configs/data.yaml
+pretrained_weights: "" # TODO (P3): trỏ tới checkpoint w0 cục bộ trong ai/weights/
+seed: 42
+imgsz: 640
+epochs: 80
+batch: 16
+device: "0"
+notes: "Tinh chỉnh trên ảnh thật công trình A & B (đã chia tách theo tường/công trình, giữ riêng công trình C)."
