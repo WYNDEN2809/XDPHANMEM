@@ -1,0 +1,11 @@
+{
+  "_comment": "tests/fixtures/sample_detection.json — Mẫu bản ghi phát hiện dùng thử kiểm tra schema AI/RAG (thiếu thước chuẩn -> không có kích thước mm)",
+  "image_id": "sample-img-0001",
+  "wall_grid_cell": "R1C2",
+  "defect_type": "crack",
+  "confidence": 0.84,
+  "bbox_xyxy": [120, 240, 310, 480],
+  "model_version": "yolo-skeleton-v0",
+  "physical_size_mm": null,
+  "has_reference_scale": false
+}
