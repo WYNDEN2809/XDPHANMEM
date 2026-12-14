@@ -1,0 +1,88 @@
+# infra/docker-compose.yml — Cấu hình khung các dịch vụ SkyInspect
+# Owner: P2 · Gate: Tuần 2 (Cổng 1), cập nhật Tuần 8 & Tuần 15 · Trạng thái: skeleton
+# TODO (P2, Tuần 2): Hoàn thiện healthcheck, GPU reservation (NVIDIA Container Toolkit) và giới hạn VRAM 4 GB.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts/01_create_db.sql:/docker-entrypoint-initdb.d/01_create_db.sql:ro
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    env_file:
+      - .env
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  ollama:
+    build:
+      context: ..
+      dockerfile: infra/docker/ollama.Dockerfile
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/docker/backend.Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - minio
+      - redis
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/docker/backend.Dockerfile
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - minio
+      - redis
+      - ollama
+    # TODO (P2, Tuần 4): Ghi rõ command khởi chạy Celery/RQ worker với concurrency=1 nếu VRAM 4 GB cần chạy tuần tự.
+
+  ai:
+    build:
+      context: ..
+      dockerfile: infra/docker/ai.Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "8001:8001"
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/docker/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  minio_data:
+  ollama_data:

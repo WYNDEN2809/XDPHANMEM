@@ -1,0 +1,10 @@
+# infra/ollama/Modelfile — Cấu hình mẫu cho Qwen 2.5:3B (Q4_K_M) trên Ollama
+# Owner: P4, P2 · Gate: Tuần 2 · Trạng thái: skeleton
+
+FROM qwen2.5:3b
+
+PARAMETER temperature 0.1
+PARAMETER num_ctx 4096
+
+# TODO (P4, Tuần 3): Cập nhật SYSTEM prompt đồng bộ phiên bản với rag/prompts/CHANGELOG.md.
+SYSTEM """Bạn là trợ lý hỗ trợ lập báo cáo kiểm tra khuyết tật tường công trình SkyInspect. Chỉ dựa trên dữ liệu đầu vào và ngữ cảnh truy xuất, không tự tạo số đo hoặc lỗi không có căn cứ."""
