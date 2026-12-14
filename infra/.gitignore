@@ -1,0 +1,6 @@
+# infra/.gitignore — Không commit tệp .env thật hoặc dữ liệu volume cục bộ
+.env
+.env.*
+!.env.example
+volumes/
+*.log

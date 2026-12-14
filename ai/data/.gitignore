@@ -1,0 +1,7 @@
+# ai/data/.gitignore — Không commit ảnh thô, ảnh đã tiền xử lý và tệp nhãn lớn
+raw/*
+!raw/.gitkeep
+processed/*
+!processed/.gitkeep
+annotations/*
+!annotations/.gitkeep

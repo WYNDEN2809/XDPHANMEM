@@ -1,0 +1,9 @@
+# backend/.gitignore — Loại trừ tệp tạm riêng của dịch vụ Backend
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env

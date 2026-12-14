@@ -1,0 +1,19 @@
+' docs/design/uml/activity_review_approve.puml — Sơ đồ hoạt động Inspector rà soát & phê duyệt
+' Owner: P1, P5 · Gate: Tuần 2 · Trạng thái: skeleton
+
+@startuml SkyInspect_Activity_ReviewApprove
+start
+:Inspector mở hàng đợi kiểm tra;
+:Xem ảnh chú thích, mức độ và nháp RAG;
+if (Phát hiện / báo cáo cần chỉnh sửa?) then (Có)
+  :Chỉnh sửa nhãn, vùng lỗi hoặc nội dung báo cáo;
+  :Ghi phiên bản trước/sau vào AuditLog;
+else (Không)
+endif
+:Phê duyệt báo cáo;
+:Đánh dấu bản ghi đã xác minh (đủ điều kiện nạp KB);
+:Xuất báo cáo PDF;
+stop
+
+' TODO (P1/P5, Tuần 2–5): Bổ sung nhánh bác bỏ phát hiện và cờ nháp cũ (stale draft).
+@enduml

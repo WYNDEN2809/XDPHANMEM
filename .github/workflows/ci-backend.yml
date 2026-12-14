@@ -1,0 +1,32 @@
+# .github/workflows/ci-backend.yml — CI lint và test cho Backend (FastAPI)
+# Owner: P2, P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+name: CI Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/ci-backend.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/ci-backend.yml"
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lint tools
+        run: python -m pip install --upgrade pip ruff
+      - name: Run Ruff lint
+        run: ruff check .
+      # TODO (P2/P1, Tuần 2–3): Cài requirements-dev.txt và bật pytest khi có bài kiểm thử backend.

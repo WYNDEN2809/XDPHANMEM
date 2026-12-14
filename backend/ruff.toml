@@ -1,0 +1,9 @@
+# backend/ruff.toml — Cấu hình lint và định dạng mã Python bằng Ruff
+# Owner: P2, P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = []

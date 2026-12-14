@@ -1,0 +1,12 @@
+# ai/configs/train_w0.yaml — Cấu hình huấn luyện mốc w0 (khởi động trên dữ liệu công khai, Tuần 3)
+# Owner: P3 · Gate: Tuần 3 · Trạng thái: skeleton
+
+experiment_name: skyinspect_w0_public
+data_config: ai/configs/data.yaml
+model_backbone: "" # TODO (P3): chốt tên model YOLO (vd: yolov8n.pt / yolo11n.pt)
+seed: 42
+imgsz: 640
+epochs: 50
+batch: 16
+device: "0"
+notes: "Khởi động đường ống trên bộ công khai chuẩn hóa; không dùng điểm w0 làm kết quả cuối."

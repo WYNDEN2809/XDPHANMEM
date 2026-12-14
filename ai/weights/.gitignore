@@ -1,0 +1,6 @@
+# ai/weights/.gitignore — Loại trừ toàn bộ tệp trọng số nhị phân
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt

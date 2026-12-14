@@ -1,0 +1,2 @@
+# ai/data/splits/val.txt — Danh sách ID ảnh tập chọn cấu hình (1–2 tường riêng của công trình A/B)
+# Owner: P3 · Gate: Tuần 2–6 · Trạng thái: skeleton

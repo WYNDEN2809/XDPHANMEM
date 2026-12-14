@@ -1,0 +1,22 @@
+' docs/design/uml/sequence_upload_detect.puml — Sơ đồ tuần tự luồng Upload -> MinIO -> Redis -> YOLO
+' Owner: P1, P2 · Gate: Tuần 2 · Trạng thái: skeleton
+
+@startuml SkyInspect_Sequence_UploadDetect
+actor Operator
+participant "React Web" as Web
+participant "FastAPI Backend" as API
+database "PostgreSQL" as DB
+collections "MinIO" as S3
+queue "Redis Queue" as MQ
+participant "AI Service (YOLO)" as AI
+
+Operator -> Web : Chọn đợt & tải ảnh JPEG
+Web -> API : POST /api/v1/images/upload
+API -> S3 : Lưu ảnh gốc
+API -> DB : Lưu metadata EXIF/XMP & trạng thái queued
+API -> MQ : Tạo detection job
+MQ -> AI : Chạy suy luận YOLO
+AI -> DB : Lưu kết quả phát hiện & model version
+
+' TODO (P1/P2, Tuần 2–4): Bổ sung luồng lỗi, retry và kiểm tra ảnh mờ/trùng.
+@enduml

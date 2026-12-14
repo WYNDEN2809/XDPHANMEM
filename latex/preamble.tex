@@ -1,0 +1,56 @@
+% latex/preamble.tex — Khai báo gói mở rộng, tiếng Việt, phông chữ, đồ họa, mã nguồn
+% Owner: P1 · Gate: Tuần 2–15 · Trạng thái: skeleton
+% ==============================================================================
+% HƯỚNG DẪN THAY TEMPLATE TRƯỜNG:
+% Khi có tệp .cls/.sty của trường đặt trong latex/template/, chỉnh sửa khu vực
+% [KHU VỰC TEMPLATE] (dòng 11–35) và không sửa nội dung các file trong chapters/.
+% ==============================================================================
+
+% --- [KHU VỰC TEMPLATE] Gói ngôn ngữ, phông chữ và bố cục trang ---
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}%
+  }{%
+    \IfFontExistsTF{TeX Gyre Termes}{%
+      \setmainfont{TeX Gyre Termes}%
+    }{%
+      \IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{}%
+    }%
+  }
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+\fi
+
+\usepackage[vietnamese]{babel}
+\usepackage{geometry} % Tham số căn lề đặt trong latex/metadata.tex
+\linespread{1.3} % Giãn dòng 1.5 không phụ thuộc gói setspace
+
+% --- Gói đồ họa, bảng biểu, toán học và trích dẫn ---
+\usepackage{graphicx}
+\graphicspath{{figures/}{../docs/figures/}{../docs/design/uml/images/}{../docs/design/erd/images/}}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+% \usepackage{multirow} % Bật khi cần gộp ô nhiều hàng (cần cài gói multirow)
+\usepackage{float}
+\usepackage{xcolor}
+
+% --- Định dạng đoạn mã nguồn (listings) ---
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  tabsize=2,
+  showstringspaces=false
+}
+
+% --- Siêu liên kết (luôn nạp gần cuối preamble) ---
+\usepackage[hidelinks,unicode]{hyperref}

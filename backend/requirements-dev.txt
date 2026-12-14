@@ -1,0 +1,7 @@
+# backend/requirements-dev.txt — Phụ thuộc kiểm thử và kiểm tra chất lượng mã
+# Owner: P1, P2 · Gate: Tuần 2 · Trạng thái: skeleton
+
+-r requirements.txt
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+ruff>=0.6.0

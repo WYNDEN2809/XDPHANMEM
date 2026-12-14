@@ -1,0 +1,70 @@
+' docs/design/erd/erd.puml — Sơ đồ thực thể kết hợp (ERD) PostgreSQL
+' Owner: P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+@startuml SkyInspect_ERD
+entity "users" as users {
+  * id : uuid <<PK>>
+  --
+  email : varchar
+  role : varchar
+}
+
+entity "buildings" as buildings {
+  * id : uuid <<PK>>
+  --
+  name : varchar
+}
+
+entity "walls" as walls {
+  * id : uuid <<PK>>
+  --
+  building_id : uuid <<FK>>
+  grid_rows : int
+  grid_cols : int
+}
+
+entity "inspections" as inspections {
+  * id : uuid <<PK>>
+  --
+  wall_id : uuid <<FK>>
+  status : varchar
+}
+
+entity "images" as images {
+  * id : uuid <<PK>>
+  --
+  inspection_id : uuid <<FK>>
+  storage_key : varchar
+}
+
+entity "detections" as detections {
+  * id : uuid <<PK>>
+  --
+  image_id : uuid <<FK>>
+  defect_type : varchar
+  confidence : float
+}
+
+entity "reports" as reports {
+  * id : uuid <<PK>>
+  --
+  inspection_id : uuid <<FK>>
+  status : varchar
+}
+
+entity "audit_logs" as audit_logs {
+  * id : uuid <<PK>>
+  --
+  actor_id : uuid <<FK>>
+  action : varchar
+}
+
+buildings ||--o{ walls
+walls ||--o{ inspections
+inspections ||--o{ images
+images ||--o{ detections
+inspections ||--o{ reports
+users ||--o{ audit_logs
+
+' TODO (P1, Tuần 2): Hoàn thiện đầy đủ cột, kiểu dữ liệu, ràng buộc và bảng tracked_defects.
+@enduml

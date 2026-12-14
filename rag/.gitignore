@@ -1,0 +1,10 @@
+# rag/.gitignore — Loại trừ cache Python và dữ liệu vector cục bộ ChromaDB
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+chroma_data/*
+!chroma_data/.gitkeep
+!chroma_data/.gitignore
+.env

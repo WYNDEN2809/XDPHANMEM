@@ -1,0 +1,30 @@
+# .github/workflows/ci-frontend.yml — CI kiểm tra kiểu và build cho Frontend (React + Vite)
+# Owner: P2, P5 · Gate: Tuần 2 · Trạng thái: skeleton
+
+name: CI Frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/ci-frontend.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/ci-frontend.yml"
+
+jobs:
+  typecheck-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check package.json validity
+        run: node -e "JSON.parse(require('fs').readFileSync('package.json','utf8')); console.log('package.json OK')"
+      # TODO (P5/P2, Tuần 2): Khi đã có package-lock.json và mã nguồn UI, bật `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`.

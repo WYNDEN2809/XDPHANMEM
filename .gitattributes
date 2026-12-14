@@ -1,0 +1,48 @@
+# Chuẩn hóa kết thúc dòng (LF) cho mã nguồn, tài liệu và script
+* text=auto eol=lf
+
+# Văn bản & tài liệu
+*.md text eol=lf
+*.txt text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.cls text eol=lf
+*.sty text eol=lf
+*.puml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+*.cfg text eol=lf
+*.sql text eol=lf
+
+# Mã nguồn
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*Dockerfile text eol=lf
+
+# Script Windows giữ CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Đánh dấu tệp nhị phân
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.pt binary
+*.onnx binary
+*.zip binary
+*.tar.gz binary

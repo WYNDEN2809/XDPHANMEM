@@ -1,0 +1,25 @@
+' docs/design/uml/use_case.puml — Sơ đồ Use Case cho Operator, Inspector, Admin
+' Owner: P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+@startuml SkyInspect_UseCase
+left to right direction
+actor Operator
+actor Inspector
+actor Admin
+
+rectangle "SkyInspect System" {
+  usecase "Đăng nhập (JWT)" as UC_Login
+  usecase "Tải ảnh & gán đợt kiểm tra" as UC_Upload
+  usecase "Rà soát, sửa & duyệt phát hiện/báo cáo" as UC_Review
+  usecase "Quản trị user, ngưỡng & Knowledge Base" as UC_Admin
+}
+
+Operator --> UC_Login
+Operator --> UC_Upload
+Inspector --> UC_Login
+Inspector --> UC_Review
+Admin --> UC_Login
+Admin --> UC_Admin
+
+' TODO (P1, Tuần 2): Bổ sung đầy đủ use case theo SRS bản 1.
+@enduml

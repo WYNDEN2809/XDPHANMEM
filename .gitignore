@@ -1,0 +1,106 @@
+# ==============================================================================
+# SkyInspect (.gitignore)
+# Loại trừ file tạm, môi trường ảo, dependencies, secrets, dataset, weights, LaTeX aux
+# ==============================================================================
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- Node / Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+frontend/dist/
+frontend/build/
+playwright-report/
+test-results/
+
+# --- Dataset & Images (không commit ảnh thật/dataset công khai) ---
+data/**
+!data/README.md
+ai/data/raw/*
+!ai/data/raw/.gitkeep
+ai/data/processed/*
+!ai/data/processed/.gitkeep
+ai/data/annotations/*
+!ai/data/annotations/.gitkeep
+
+# --- AI Weights & Checkpoints ---
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.safetensors
+ai/weights/*
+!ai/weights/.gitkeep
+!ai/weights/.gitignore
+
+# --- RAG Vector Store & Local Cache ---
+rag/chroma_data/*
+!rag/chroma_data/.gitkeep
+!rag/chroma_data/.gitignore
+*.sqlite3
+
+# --- LaTeX auxiliary & build outputs ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.nav
+*.snm
+*.vrb
+latex/build/
+
+# --- PDF outputs (mặc định không commit PDF; bỏ chú thích dòng dưới nếu muốn lưu bản build) ---
+*.pdf
+# !latex/build/main.pdf
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+
+# --- IDE & OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

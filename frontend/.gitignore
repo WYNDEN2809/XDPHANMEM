@@ -1,0 +1,11 @@
+# frontend/.gitignore — Loại trừ node_modules, bản build và tệp biến môi trường cục bộ
+node_modules/
+dist/
+build/
+.vite/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

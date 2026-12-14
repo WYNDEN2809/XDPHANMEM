@@ -1,0 +1,19 @@
+' docs/design/uml/sequence_rag_report.puml — Sơ đồ tuần tự luồng Local RAG tạo báo cáo
+' Owner: P1, P4 · Gate: Tuần 2–4 · Trạng thái: skeleton
+
+@startuml SkyInspect_Sequence_RagReport
+participant "Worker" as Worker
+participant "Severity Rules" as Rules
+participant "bge-m3 + ChromaDB" as KB
+participant "Ollama (Qwen 2.5:3B)" as LLM
+participant "Validator & Gate (tau=0.70)" as Gate
+database "PostgreSQL" as DB
+
+Worker -> Rules : Tính mức độ sơ bộ (deterministic)
+Worker -> KB : Nhúng bản ghi & truy xuất top-5 ngữ cảnh
+Worker -> LLM : Gửi prompt có cấu trúc
+LLM --> Gate : REASONING / SEVERITY / RECOMMENDATION / CONFIDENCE
+Gate -> DB : Lưu nháp (hoặc fallback + needs_review) kèm audit trace
+
+' TODO (P4, Tuần 3–4): Bổ sung chi tiết luồng fallback và chỉ upsert bản ghi đã xác minh.
+@enduml

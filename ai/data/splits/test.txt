@@ -1,0 +1,2 @@
+# ai/data/splits/test.txt — Danh sách ID ảnh tập kiểm thử độc lập (Công trình C — khóa nhãn ở Tuần 12)
+# Owner: P3 · Gate: Tuần 11–12 · Trạng thái: skeleton

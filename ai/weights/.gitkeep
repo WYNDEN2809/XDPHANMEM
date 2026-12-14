@@ -1,0 +1,1 @@
+# Giữ thư mục ai/weights/ trong Git (nơi đặt trọng số YOLO cục bộ, bị loại trừ bởi .gitignore)
