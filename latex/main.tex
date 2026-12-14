@@ -1,0 +1,79 @@
+% latex/main.tex — File driver chính của báo cáo đồ án tổng hợp SkyInspect
+% Owner: P1 (tổng hợp), cả nhóm P1–P5 · Gate: Tuần 2–15 · Trạng thái: skeleton
+% Khi thay template trường: chỉ cập nhật dòng \documentclass bên dưới (nếu dùng .cls mới),
+% latex/preamble.tex và latex/metadata.tex; giữ nguyên các file chương.
+
+\documentclass[12pt,a4paper]{report}
+
+\input{preamble}
+\input{metadata}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG BÌA TẠM THỜI (thay bằng macro trang bìa của template trường khi có)
+% ==============================================================================
+\begin{titlepage}
+  \centering
+  {\large \textbf{\tentruong}\par}
+  {\large \textbf{\tenkhoa}\par}
+  \vspace{2.5cm}
+
+  {\Large \textbf{BÁO CÁO ĐỒ ÁN MÔN HỌC / TỐT NGHIỆP}\par}
+  \vspace{1cm}
+
+  {\LARGE \textbf{\detai}\par}
+  \vspace{0.5cm}
+  {\normalsize \textit{(Báo cáo đang được soạn — khung tạm thời, chưa áp dụng template trường)}\par}
+
+  \vfill
+
+  \begin{flushleft}
+    \textbf{Giảng viên hướng dẫn:} \tengvhd \\[0.4em]
+    \textbf{Nhóm sinh viên thực hiện:} \hoten \\[0.4em]
+    \textbf{Mã số sinh viên:} \mssv
+  \end{flushleft}
+
+  \vspace{1.5cm}
+  {\normalsize \namhoc\par}
+\end{titlepage}
+
+% ==============================================================================
+% PHẦN MỞ ĐẦU (Đánh số trang La Mã)
+% ==============================================================================
+\pagenumbering{roman}
+
+\include{chapters/00_loi_cam_on}
+\include{chapters/00_tom_tat}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% ==============================================================================
+% NỘI DUNG CHÍNH (Đánh số trang Ả Rập)
+% ==============================================================================
+\pagenumbering{arabic}
+
+\include{chapters/01_gioi_thieu}
+\include{chapters/02_khao_sat}
+\include{chapters/03_phan_tich}
+\include{chapters/04_thiet_ke}
+\include{chapters/05_cai_dat}
+\include{chapters/06_danh_gia}
+\include{chapters/07_ket_luan}
+\include{chapters/08_tai_lieu_tham_khao}
+
+% ==============================================================================
+% PHỤ LỤC
+% ==============================================================================
+\appendix
+% Bật dòng dưới khi cần đính kèm bảng mã nguồn chọn lọc
+% \include{chapters/phu_luc/a_bang_ma_nguon}
+\include{chapters/phu_luc/b_acceptance_matrix}
+\include{chapters/phu_luc/c_ket_qua_do}
+
+\end{document}
