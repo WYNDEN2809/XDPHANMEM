@@ -69,3 +69,5 @@ Thư mục `docs/` lưu toàn bộ tài liệu kỹ thuật theo quy trình ph�
 - Sơ đồ PlantUML (`*.puml`) xuất ảnh PNG/SVG vào `docs/design/uml/images/` và `docs/design/erd/images/`.
 - Hình ảnh minh họa, biểu đồ, ảnh chụp màn hình dùng chung giữa Markdown và báo cáo LaTeX đặt trong `docs/figures/`.
 - Tệp `latex/preamble.tex` đã cấu hình `\graphicspath{{figures/}{../docs/figures/}}` để chèn trực tiếp không cần nhân bản ảnh.
+- Ảnh mẫu dùng chung: xem [anh_mau/README.md](../anh_mau/README.md)
+
