@@ -62,3 +62,58 @@ Hệ thống là công cụ **hỗ trợ ra quyết định** cho kỹ sư kiể
 - [Mục lục tài liệu dự án](docs/README.md)
 - [Quy ước đóng góp & Definition of Done](CONTRIBUTING.md)
 - [Lịch sử thay đổi](CHANGELOG.md)
+## SkyInspect S01 – P3 | Data and YOLO
+
+### Công việc thực hiện
+
+- Chuẩn hóa danh sách 3 lớp khuyết tật.
+- Bổ sung dấu hiệu nhận diện vào README.md.
+- Ghi chú trường hợp dễ nhầm cho P4 và P5.
+
+### Class mapping
+
+- 0: crack – Nứt.
+- 1: dampness – Ẩm hoặc thấm.
+- 2: paint_peeling – Bong sơn.
+
+### Kiểm tra
+
+- [ ] Kiểm tra thứ tự và số lượng lớp.
+- [ ] Quan sát bộ ảnh chung.
+- [ ] Ghi nhận dấu hiệu thực tế.
+- [ ] P2 giải thích được ba mã lớp.
+- [ ] P2 xác nhận trường hợp dễ nhầm.
+
+### Phạm vi
+
+Không thực hiện gán nhãn hoặc huấn luyện YOLO trong Sprint S01.
+
+### Reviewer
+
+P2 – Kiểm tra chéo.
+
+### Bàn giao tiếp
+
+T01-P5, T02-P3.
+
+### Dấu hiệu nhận diện
+
+- Class 0 (crack): Đường nứt hoặc rạn trên bề mặt.
+- Class 1 (dampness): Vết loang hoặc vùng đổi màu.
+- Class 2 (paint_peeling): Lớp sơn bong tróc hoặc phồng rộp.
+
+### Trường hợp dễ nhầm cho P4 và P5
+
+Tường bị ẩm hoặc thấm có thể đồng thời xuất hiện
+hiện tượng bong sơn.
+
+Cần phân biệt vùng đổi màu với vùng sơn bị bong tróc.
+Nếu không đủ thông tin từ ảnh, ghi nhận là chưa rõ.
+
+### Kết quả quan sát ảnh mẫu
+
+| Ảnh | Class dự kiến | Quan sát thực tế |
+|---|---|---|
+| 01_crack_in_the_wall.jpg | 0 | Chờ kiểm tra |
+| 02_peeling_paint_bathroom.jpg | 2 | Chờ kiểm tra |
+| 03_water_stain_wall.jpg | 1 | Chờ kiểm tra |
