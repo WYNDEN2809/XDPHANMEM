@@ -1,6 +1,6 @@
 # Dữ liệu ảnh & Dataset (`data/`)
 
-> **Quan trọng:** Toàn bộ nội dung trong `data/` (ngoại trừ tệp `README.md` này) được loại trừ khỏi Git qua `.gitignore`. **Tuyệt đối không commit ảnh thật, ảnh công khai hay tệp nhãn nặng vào kho mã nguồn.**
+> **Quan trọng:** Toàn bộ nội dung trong `data/` (ngoại trừ `README.md` và `classes.txt`) được loại trừ khỏi Git qua `.gitignore`. **Tuyệt đối không commit ảnh thật, ảnh công khai hay tệp nhãn nặng vào kho mã nguồn.**
 
 ## 1. Nguồn dữ liệu dự kiến
 
