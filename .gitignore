@@ -44,6 +44,7 @@ test-results/
 # --- Dataset & Images (không commit ảnh thật/dataset công khai) ---
 data/**
 !data/README.md
+!data/classes.txt
 ai/data/raw/*
 !ai/data/raw/.gitkeep
 ai/data/processed/*

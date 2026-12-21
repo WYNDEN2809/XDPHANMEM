@@ -34,7 +34,7 @@ Hệ thống là công cụ **hỗ trợ ra quyết định** cho kỹ sư kiể
 | [frontend/](frontend/README.md) | Giao diện web React + Vite + TailwindCSS + shadcn/ui cho Operator, Inspector và Admin | `P5` | Đọc [frontend/README.md](frontend/README.md) |
 | [infra/](infra/README.md) | Docker Compose, Dockerfile, cấu hình Ollama/Nginx, script khởi chạy cho máy VRAM ≥ 4 GB | `P2` | Đọc [infra/README.md](infra/README.md) |
 | [tests/](tests/README.md) | Kiểm thử tích hợp end-to-end (upload → detect → RAG → review → report) và Playwright E2E | Cả nhóm | Đọc [tests/README.md](tests/README.md) |
-| [data/](data/README.md) | Nơi chứa dataset cục bộ (không commit ảnh vào Git); chỉ theo dõi `data/README.md` | `P3`, `P2` | Đọc [data/README.md](data/README.md) |
+| [data/](data/README.md) | Nơi chứa dataset cục bộ (không commit ảnh vào Git); theo dõi `data/README.md` và `data/classes.txt` | `P3`, `P2` | Đọc [data/README.md](data/README.md) |
 
 ## Kiến trúc công nghệ
 
@@ -62,58 +62,38 @@ Hệ thống là công cụ **hỗ trợ ra quyết định** cho kỹ sư kiể
 - [Mục lục tài liệu dự án](docs/README.md)
 - [Quy ước đóng góp & Definition of Done](CONTRIBUTING.md)
 - [Lịch sử thay đổi](CHANGELOG.md)
-## SkyInspect S01 – P3 | Data and YOLO
 
-### Công việc thực hiện
+## SkyInspect S01 – P3 | Dữ liệu và YOLO
 
-- Chuẩn hóa danh sách 3 lớp khuyết tật.
-- Bổ sung dấu hiệu nhận diện vào README.md.
-- Ghi chú trường hợp dễ nhầm cho P4 và P5.
+Đầu vào: T01-P2. Sản phẩm: [classes.txt](data/classes.txt) và ghi chú này.
 
-### Class mapping
-
-- 0: crack – Nứt.
-- 1: dampness – Ẩm hoặc thấm.
-- 2: paint_peeling – Bong sơn.
-
-### Kiểm tra
-
-- [ ] Kiểm tra thứ tự và số lượng lớp.
-- [ ] Quan sát bộ ảnh chung.
-- [ ] Ghi nhận dấu hiệu thực tế.
-- [ ] P2 giải thích được ba mã lớp.
-- [ ] P2 xác nhận trường hợp dễ nhầm.
-
-### Phạm vi
-
-Không thực hiện gán nhãn hoặc huấn luyện YOLO trong Sprint S01.
-
-### Reviewer
-
-P2 – Kiểm tra chéo.
-
-### Bàn giao tiếp
-
-T01-P5, T02-P3.
-
-### Dấu hiệu nhận diện
-
-- Class 0 (crack): Đường nứt hoặc rạn trên bề mặt.
-- Class 1 (dampness): Vết loang hoặc vùng đổi màu.
-- Class 2 (paint_peeling): Lớp sơn bong tróc hoặc phồng rộp.
-
-### Trường hợp dễ nhầm cho P4 và P5
-
-Tường bị ẩm hoặc thấm có thể đồng thời xuất hiện
-hiện tượng bong sơn.
-
-Cần phân biệt vùng đổi màu với vùng sơn bị bong tróc.
-Nếu không đủ thông tin từ ảnh, ghi nhận là chưa rõ.
-
-### Kết quả quan sát ảnh mẫu
-
-| Ảnh | Class dự kiến | Quan sát thực tế |
+| ID | Class | Dấu hiệu nhận biết |
 |---|---|---|
-| 01_crack_in_the_wall.jpg | 0 | Chờ kiểm tra |
-| 02_peeling_paint_bathroom.jpg | 2 | Chờ kiểm tra |
-| 03_water_stain_wall.jpg | 1 | Chờ kiểm tra |
+| 0 | `crack` | Đường nứt hoặc rạn trên bề mặt. |
+| 1 | `damp_seepage` | Vùng đổi màu hoặc vệt loang nghi do ẩm/thấm. |
+| 2 | `paint_peeling` | Lớp sơn mất hoặc bong, lộ bề mặt bên dưới. |
+
+Giữ nguyên thứ tự ID; thống nhất với [cấu hình YOLO](ai/configs/data.yaml).
+
+### Quan sát ảnh mẫu
+
+| Ảnh | ID dự kiến | Dấu hiệu quan sát trực tiếp |
+|---|---|---|
+| [01_crack_in_the_wall.jpg](anh_mau/01_crack_in_the_wall.jpg) | 0 | Đường nứt tối, ngoằn ngoèo chạy gần dọc qua các hàng gạch. |
+| [02_peeling_paint_bathroom.jpg](anh_mau/02_peeling_paint_bathroom.jpg) | 2 | Nhiều mảng màu xanh bị mất, lộ lớp sáng màu bên dưới. |
+| [03_water_stain_wall.jpg](anh_mau/03_water_stain_wall.jpg) | 1 (chưa rõ nguyên nhân) | Các vệt xám kéo dọc trên tường trắng, phù hợp dấu hiệu nghi ẩm/thấm; chưa xác nhận được nguồn nước chỉ từ ảnh. |
+
+### Điểm dễ nhầm cho P4 và P5
+
+Ẩm/thấm (ID 1) có thể đi kèm bong sơn (ID 2). Vùng đổi màu chưa đủ để kết luận bong sơn; cần thấy dấu hiệu mất lớp sơn hoặc mép bong. Vệt bẩn và bóng đổ cũng có thể giống vết ẩm. Nếu không đủ rõ, ghi “chưa rõ”; không tạo thêm ID. P4 không suy diễn nguyên nhân hoặc mức độ từ ảnh; P5 giữ hiển thị trạng thái chưa rõ.
+
+### Kết quả kiểm tra và bàn giao
+
+- [x] Kiểm tra đủ ba lớp và đúng thứ tự; đối chiếu `ai/configs/data.yaml`: PASS.
+- [x] Quan sát trực tiếp ba ảnh có trong `anh_mau/`; ghi dấu hiệu ở bảng trên.
+- [ ] P2 xác nhận đây là bộ ảnh chung T01-P2 và giải thích ba mã cùng điểm dễ nhầm.
+- [ ] Đính kèm liên kết PR sau khi push lên GitHub.
+- [ ] P2 kiểm tra lại trước khi chuyển Đã xong.
+
+Bàn giao tiếp: T01-P5, T02-P3. Dự kiến 6 giờ (4 giờ chính, 1 giờ kiểm tra chéo, 1 giờ ghép). Không khoanh ảnh, gán nhãn hoặc huấn luyện YOLO trong S01.
+
