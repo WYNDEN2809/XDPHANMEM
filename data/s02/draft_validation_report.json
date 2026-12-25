@@ -1,0 +1,247 @@
+{
+  "file_syntax_validation": "PASS",
+  "downloaded_images": 12,
+  "paired_images": 12,
+  "approved_pairs": 0,
+  "missing_images": [],
+  "excluded_candidates": [
+    "s02_006",
+    "s02_007",
+    "s02_008",
+    "s02_010",
+    "s02_012"
+  ],
+  "groups_by_split_with_pairs": {
+    "train": [
+      "almanta_guesthouse",
+      "oberdoerfer_masonry",
+      "radic_abandoned_wall",
+      "sisters_texture"
+    ],
+    "val": [
+      "aguiar_wall",
+      "jimmothyeph_white_wall",
+      "kebabknight_rising_damp",
+      "schwen_nyc"
+    ],
+    "test": [
+      "acabashi_broadstairs_wall",
+      "gideon_wall",
+      "mylenos_paris_wall"
+    ]
+  },
+  "draft_statistics": {
+    "train": {
+      "images_with_draft_or_approved_label": 5,
+      "images_per_class": {
+        "crack": 2,
+        "damp_seepage": 1,
+        "paint_peeling": 1
+      },
+      "boxes_per_class": {
+        "crack": 2,
+        "damp_seepage": 2,
+        "paint_peeling": 1
+      }
+    },
+    "val": {
+      "images_with_draft_or_approved_label": 4,
+      "images_per_class": {
+        "crack": 2,
+        "damp_seepage": 1,
+        "paint_peeling": 1
+      },
+      "boxes_per_class": {
+        "crack": 8,
+        "damp_seepage": 1,
+        "paint_peeling": 5
+      }
+    },
+    "test": {
+      "images_with_draft_or_approved_label": 3,
+      "images_per_class": {
+        "crack": 2,
+        "damp_seepage": 1,
+        "paint_peeling": 1
+      },
+      "boxes_per_class": {
+        "crack": 4,
+        "damp_seepage": 4,
+        "paint_peeling": 7
+      }
+    }
+  },
+  "details": [
+    {
+      "image_id": "s02_001",
+      "group_id": "almanta_guesthouse",
+      "split": "train",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "crack": 1
+      }
+    },
+    {
+      "image_id": "s02_002",
+      "group_id": "almanta_guesthouse",
+      "split": "train",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "crack": 1
+      }
+    },
+    {
+      "image_id": "s02_003",
+      "group_id": "aguiar_wall",
+      "split": "val",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "crack": 6
+      }
+    },
+    {
+      "image_id": "s02_004",
+      "group_id": "gideon_wall",
+      "split": "test",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "crack": 2
+      }
+    },
+    {
+      "image_id": "s02_005",
+      "group_id": "oberdoerfer_masonry",
+      "split": "train",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "damp_seepage": 2
+      }
+    },
+    {
+      "image_id": "s02_006",
+      "group_id": "fritz_basement",
+      "split": "val",
+      "status": "excluded",
+      "image_exists": false,
+      "label_exists": false
+    },
+    {
+      "image_id": "s02_007",
+      "group_id": "yonatanadane_leak",
+      "split": "test",
+      "status": "excluded",
+      "image_exists": false,
+      "label_exists": false
+    },
+    {
+      "image_id": "s02_008",
+      "group_id": "wiese_paint",
+      "split": "train",
+      "status": "excluded",
+      "image_exists": false,
+      "label_exists": false
+    },
+    {
+      "image_id": "s02_009",
+      "group_id": "schwen_nyc",
+      "split": "val",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "paint_peeling": 5,
+        "crack": 2
+      }
+    },
+    {
+      "image_id": "s02_010",
+      "group_id": "regan_porch",
+      "split": "test",
+      "status": "excluded",
+      "image_exists": false,
+      "label_exists": false
+    },
+    {
+      "image_id": "s02_011",
+      "group_id": "sisters_texture",
+      "split": "train",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {}
+    },
+    {
+      "image_id": "s02_012",
+      "group_id": "clariter_wall",
+      "split": "test",
+      "status": "excluded",
+      "image_exists": false,
+      "label_exists": false
+    },
+    {
+      "image_id": "s02_013",
+      "group_id": "radic_abandoned_wall",
+      "split": "train",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "paint_peeling": 1
+      }
+    },
+    {
+      "image_id": "s02_014",
+      "group_id": "kebabknight_rising_damp",
+      "split": "val",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "damp_seepage": 1
+      }
+    },
+    {
+      "image_id": "s02_015",
+      "group_id": "mylenos_paris_wall",
+      "split": "test",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "crack": 2,
+        "damp_seepage": 4
+      }
+    },
+    {
+      "image_id": "s02_016",
+      "group_id": "acabashi_broadstairs_wall",
+      "split": "test",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {
+        "paint_peeling": 7
+      }
+    },
+    {
+      "image_id": "s02_017",
+      "group_id": "jimmothyeph_white_wall",
+      "split": "val",
+      "status": "pending",
+      "image_exists": true,
+      "label_exists": true,
+      "boxes": {}
+    }
+  ],
+  "note": "Counts include unapproved and possibly incomplete drafts; not training data."
+}

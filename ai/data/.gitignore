@@ -5,3 +5,6 @@ processed/*
 !processed/.gitkeep
 annotations/*
 !annotations/.gitkeep
+
+# Unreviewed originals staged outside splits
+/candidate_staging/

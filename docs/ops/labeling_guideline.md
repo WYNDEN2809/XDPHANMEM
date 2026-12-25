@@ -15,3 +15,12 @@
 
 - [ ] Chèn ảnh ví dụ đạt/không đạt cho từng lớp và các ca dễ nhầm (bóng đổ, rêu, mạch vữa, vết bẩn).
 - [ ] Quy định công cụ gán nhãn (CVAT / Label Studio), định dạng xuất YOLO và quy trình kiểm tra chéo (inter-annotator agreement).
+
+## 3. Quy tắc S02 (bản triển khai)
+
+- Dùng đúng `data/classes.txt` theo thứ tự 0/1/2.
+- Khung chữ nhật sát vùng khuyết tật, không khoanh cả ảnh cho vết nhỏ; chỉ khoanh vùng quan sát được.
+- Ẩm/thấm cần dấu hiệu phù hợp, vết bẩn/bóng đổ không tự động là ẩm. Bong sơn cần dấu hiệu mất lớp sơn; nếu hai lớp rõ ràng cùng xuất hiện, gán hai khung riêng.
+- Ảnh không có cả ba lớp: TXT rỗng sau kiểm tra; ảnh chưa rõ phải để pending.
+- Xuất YOLO detection, 5 trường mỗi dòng. Đối chiếu nhãn theo ảnh gốc đã chuẩn hóa chiều EXIF.
+- Xem mẫu tại [data/s02/demo_labels](../../data/s02/demo_labels), quy trình giao lô và kiểm tra tại [data/s02/README.md](../../data/s02/README.md).

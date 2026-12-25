@@ -1,11 +1,9 @@
-# ai/configs/data.yaml — Định nghĩa tập dữ liệu và 3 lớp khuyết tật theo định dạng YOLO
-# Owner: P3 · Gate: Tuần 2 · Trạng thái: skeleton
-
-path: ../data/processed
-train: ../splits/train.txt
-val: ../splits/val.txt
-test: ../splits/test.txt
-
+# S02 template — build with validate_dataset.py --build.
+# Generated ai/data/processed/s02/data.yaml has the absolute path for YOLO.
+path: ../data/processed/s02
+train: images/train
+val: images/val
+test: images/test
 nc: 3
 names:
   0: crack

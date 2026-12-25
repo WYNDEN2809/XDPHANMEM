@@ -1,0 +1,29 @@
+image_id,annotator,reviewer,date,status,issue,feedback,resolution
+s02_001,AI-assisted draft,,2026-12-23,review_required,Downloaded and AI-assisted draft: 2 crack boxes; central gouge and baseboard separation unclear. P3 visual review required.,P3 inspect original+overlay; P4 cross-review,pending
+s02_002,AI-assisted draft,,2026-12-23,review_required,Downloaded and AI-assisted draft: 1 connected L-shaped crack box. P3 review required.,P3 inspect original+overlay; P4 cross-review,pending
+s02_005,AI-assisted draft,,2026-12-23,review_required,"Downloaded and AI-assisted draft: 2 suspected damp-stain boxes. White deposits/surface loss may be efflorescence or flaking, not independently confirmed. P3 review required.",P3 inspect original+overlay; P4 cross-review,pending
+s02_010,AI-assisted draft,,2026-12-23,review_required,"Downloaded and AI-assisted draft: 9 example paint-peeling boxes, incomplete coverage; wooden cladding differs from masonry. Review scope, exclude if not accepted; do not approve as-is.",P3 inspect original+overlay; P4 cross-review,pending
+s02_003,AI-assisted draft,,2026-12-23,review_required,Downloaded; connected crack network draft boxes; distinguish coating damage and exposed bricks from paint peeling; P3 review required.,P3 inspect original+overlay; P4 cross-review,pending
+s02_009,AI-assisted draft,,2026-12-23,review_required,"Downloaded; 5 visible coating-peeling regions in draft; horizontal fractures may be coating cracks, not confirmed masonry cracks; P3 review required.",P3 inspect original+overlay; P4 cross-review,pending
+s02_013,AI-assisted draft,,2026-12-23,review_required,"Downloaded; representative extensive peeling zone on wall in abandoned building; P3 review completeness, avoid blurry far wall.",P3 inspect original+overlay; P4 cross-review,pending
+s02_014,AI-assisted draft,,2026-12-23,review_required,Downloaded; source identifies rising damp; wide visible deterioration band; need P3 verify boundary and distinguish plaster/paint loss.,P3 inspect original+overlay; P4 cross-review,pending
+s02_006,AI source screening,,2026-12-23,excluded,Rejected after image inspection: mostly damaged wooden boards/mold with affected strip below; select clearer interior masonry wall s02_014.,Replace with independent wall photo,excluded candidate
+s02_008,AI source screening,,2026-12-23,excluded,"Rejected after image inspection: peeling paint on red metal object, not building wall; use s02_013 instead.",Replace with independent wall photo,excluded candidate
+s02_001,AI-assisted,AI visual review,2026-12-24,pending,Right line appears straight like a joint. Retain only the long left fissure for pilot. Verify original.,P3/P4 review required,pending
+s02_002,AI-assisted,AI visual review,2026-12-24,pending,One connected L-shaped crack. Check lower endpoint.,P3/P4 review required,pending
+s02_003,AI-assisted,AI visual review,2026-12-24,pending,Check branching cracks and plaster edges. Do not infer paint loss from missing mortar.,P3/P4 review required,pending
+s02_004,AI-assisted,AI visual review,2026-12-24,pending,Main stepped crack and smaller split at left. Check against mortar joints.,P3/P4 review required,pending
+s02_005,AI-assisted,AI visual review,2026-12-24,pending,Two discoloured patches near skirting. Verify damp versus staining and salts.,P3/P4 review required,pending
+s02_007,AI-assisted,AI visual review,2026-12-24,excluded,"Pipe leak with text overlay, outside wall scope.",Excluded from pilot,excluded
+s02_009,AI-assisted,AI visual review,2026-12-24,pending,Check peeling patches and two long surface cracks. No inference on crack depth.,P3/P4 review required,pending
+s02_010,AI-assisted,AI visual review,2026-12-24,excluded,Wooden boards outside selected wall scope. Old incomplete draft retained only in the earlier archive.,Excluded from pilot,excluded
+s02_011,AI-assisted,AI visual review,2026-12-24,pending,"Background only. CC0 seamless texture, not a field observation. Replace with real on-site negatives before training.",P3/P4 review required,pending
+s02_012,AI-assisted,AI visual review,2026-12-24,excluded,Obstructed view of construction work. Cannot confirm absence of defects.,Excluded from pilot,excluded
+s02_013,AI-assisted,AI visual review,2026-12-24,pending,Peeling foreground wall. Check separate patches in distant blurred area.,P3/P4 review required,pending
+s02_014,AI-assisted,AI visual review,2026-12-24,pending,Suspected rising damp. Check boundary and whether surface damage also shows paint loss.,P3/P4 review required,pending
+01_crack_in_the_wall,Duong Dinh Kien (P1),AI comparison,2026-12-25,review_required,Demo 02-A via member 2,Check upper and lower crack endpoints,pending
+02_peeling_paint_bathroom,Duong Dinh Kien (P1),AI comparison,2026-12-25,review_required,Demo 02-A via member 2,Check box 4 and tiny patches,pending
+03_water_stain_wall,Duong Dinh Kien (P1),AI comparison,2026-12-25,review_required,Demo 02-A via member 2,Review upper stain boundary,pending
+s02_015,AI-assisted draft,AI visual check,2026-12-25,review_required,Damp spots described by photographer. Check faded marks and crack endpoints.,Confirm against original,pending
+s02_016,AI-assisted draft,AI visual check,2026-12-25,review_required,Flaking coating on brick. Review secondary islands and boundaries near plaque.,Confirm against original,pending
+s02_017,AI-assisted draft,AI visual check,2026-12-25,review_required,"Wall texture with small dark specks. No distinct crack, moisture stain or peeling identified. Empty TXT.",Confirm against original,pending
