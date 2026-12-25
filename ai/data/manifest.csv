@@ -1,0 +1,10 @@
+file,source_url,author,license,date_accessed,scene_group,main_class,type,notes
+anh_mau/01_crack_in_the_wall.jpg,https://commons.wikimedia.org/wiki/File:Crack_in_the_wall_-_geograph.org.uk_-_1643346.jpg,Kate Jewell (Geograph),CC BY-SA 2.0,2026-12-17,stone_wall,crack,demo,S01 photo; also labeled in Lo 02-A by P1
+anh_mau/02_peeling_paint_bathroom.jpg,https://commons.wikimedia.org/wiki/File:Paint_peeling_off_bathroom_wall.jpg,Doggo19292,CC BY-SA 4.0,2026-12-17,bathroom,paint_peeling,demo,S01 photo; also labeled in Lo 02-A by P1
+anh_mau/03_water_stain_wall.jpg,https://commons.wikimedia.org/wiki/File:Water_stains_mark_the_outside_of_a_house_with_a_window.jpg,Shixart1985,CC BY 2.0,2026-12-17,house_exterior,damp_seepage,demo,S01 photo; also labeled in Lo 02-A by P1; resized
+data/lo02b/images/04_crack_church_wall.jpg,https://commons.wikimedia.org/wiki/File:St_Columba's_Protestant_Church_crack_in_North_wall_close-up.jpg,A.-K. D.,CC BY-SA 4.0,2026-12-25,church_stone_wall,crack,trial,resized
+data/lo02b/images/05_crack_mountainscape.jpg,https://commons.wikimedia.org/wiki/File:Cracks_in_wall_form_mountainscape.jpg,Jidanni,CC0 1.0,2026-12-25,earthquake_cracked_wall,crack,trial,
+data/lo02b/images/06_damp_rising_damp.jpg,https://commons.wikimedia.org/wiki/File:Rising-damp.jpg,Kebabknight,CC BY-SA 4.0,2026-12-25,interior_wall,damp_seepage,trial,resized
+data/lo02b/images/07_damp_mold_wall.jpg,https://commons.wikimedia.org/wiki/File:Mold_on_wall2.jpg,Shay Avidan,CC BY-SA 4.0,2026-12-25,interior_wall,damp_seepage,trial,hard case: mold can be confused with stains
+data/lo02b/images/08_peeling_derelict_house.jpg,https://commons.wikimedia.org/wiki/File:Derelict_house_(peeling_paint)_-_geograph.org.uk_-_4351742.jpg,Evelyn Simak (Geograph),CC BY-SA 2.0,2026-12-25,house_exterior,paint_peeling,trial,
+data/lo02b/images/09_peeling_garage_door.jpg,https://commons.wikimedia.org/wiki/File:Peeling_Paint_2_UK.jpg,Si Griffiths,CC BY-SA 3.0,2026-12-25,garage_door,paint_peeling,trial,hard case: door not wall; small image 800x533
