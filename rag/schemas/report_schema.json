@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SkyInspect · T02-P4 · Nhận xét cho một ảnh",
+  "description": "Bốn trường nhận xét kèm thông tin truy nguồn và kiểm tra. Hai ví dụ giả định lấy từ rag/examples/sample_reports.md.",
+  "type": "object",
+  "required": [
+    "reasoning",
+    "severity",
+    "recommendation",
+    "confidence",
+    "sources",
+    "review_required"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reasoning": {
+      "title": "Lập luận",
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Nêu dấu hiệu quan sát được, căn cứ SRC và giới hạn suy luận."
+    },
+    "severity": {
+      "title": "Mức độ",
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "unknown"
+      ],
+      "description": "Nhẹ, trung bình, nặng hoặc chưa xác định. Chỉ phân mức khi có tiêu chí được duyệt và đủ dữ liệu."
+    },
+    "recommendation": {
+      "title": "Khuyến nghị",
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Nêu việc cần kiểm tra hoặc đo bổ sung và dẫn nguồn phù hợp."
+    },
+    "confidence": {
+      "title": "Độ tin cậy",
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Mô tả bằng lời điều có thể nhận diện và điều còn chưa chắc chắn. Không tự tạo tỷ lệ phần trăm."
+    },
+    "image_id": {
+      "title": "Mã ảnh",
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Mã ảnh trong lô kiểm tra."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^SRC-[0-9]{3}$"
+      },
+      "description": "Đối chiếu từng mã với rag/knowledge_base/guidelines/sources.md trước khi bàn giao."
+    },
+    "review_required": {
+      "type": "boolean",
+      "description": "Bật khi cần xác minh nguyên nhân, số đo hoặc mức độ."
+    },
+    "measurement_status": {
+      "enum": [
+        "missing_scale",
+        "measured",
+        "not_applicable"
+      ],
+      "description": "Thiếu chuẩn và số đo độc lập, đã đo, hoặc không cần đo chiều rộng."
+    },
+    "width_mm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "description": "Bề rộng vết nứt tính bằng mm. Dùng null khi chưa đo."
+    }
+  },
+  "dependentRequired": {
+    "width_mm": [
+      "measurement_status"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "severity"
+        ],
+        "properties": {
+          "severity": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "review_required"
+        ],
+        "properties": {
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "measurement_status"
+        ],
+        "properties": {
+          "measurement_status": {
+            "const": "missing_scale"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "width_mm",
+          "severity",
+          "review_required"
+        ],
+        "properties": {
+          "width_mm": {
+            "type": "null"
+          },
+          "severity": {
+            "const": "unknown"
+          },
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "measurement_status"
+        ],
+        "properties": {
+          "measurement_status": {
+            "const": "measured"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "width_mm"
+        ],
+        "properties": {
+          "width_mm": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "measurement_status"
+        ],
+        "properties": {
+          "measurement_status": {
+            "const": "not_applicable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "width_mm"
+        ],
+        "properties": {
+          "width_mm": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "image_id": "IMG-001",
+      "reasoning": "Vệt ố nước (SRC-006) và lớp sơn bong (SRC-009) cùng xuất hiện dưới cửa sổ. Có đủ căn cứ để ghi nhận dấu hiệu nghi thấm nước. Vị trí vệt ố chưa chứng minh nước đi vào từ khe cửa.",
+      "severity": "unknown",
+      "recommendation": "Kiểm tra khe tiếp giáp giữa khung cửa và tường trước vì vệt ố bắt đầu ngay dưới cửa. Sau đó kiểm tra các vết nứt tường ngoài và đường ống gần vùng ố nếu có (SRC-008).",
+      "confidence": "Cao đối với việc nhận diện vệt ố và bong sơn vì cả hai đều nhìn rõ trong ảnh giả định. Nguồn nước vẫn cần xác minh.",
+      "sources": [
+        "SRC-006",
+        "SRC-008",
+        "SRC-009"
+      ],
+      "review_required": true,
+      "measurement_status": "not_applicable",
+      "width_mm": null
+    },
+    {
+      "image_id": "IMG-002",
+      "reasoning": "Vết nứt chéo ở góc cửa là dấu hiệu cần kiểm tra thêm (SRC-001). Ảnh chưa cho biết vết nứt sâu đến đâu hoặc có ảnh hưởng đến kết cấu hay không. Thiếu chuẩn đo nên chưa thể quy đổi bề rộng trên ảnh sang milimét.",
+      "severity": "unknown",
+      "recommendation": "Đề nghị người có chuyên môn khảo sát tại chỗ (SRC-002) và dùng thẻ so sánh bề rộng vết nứt tại vị trí mở rộng nhất (SRC-005). Ghi lại vị trí đo và kết quả để cập nhật báo cáo.",
+      "confidence": "Có thể nhận diện hướng nứt trên ảnh. Chưa đủ dữ liệu để đánh giá chiều rộng thực tế hoặc mức độ ảnh hưởng.",
+      "sources": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-005"
+      ],
+      "review_required": true,
+      "measurement_status": "missing_scale",
+      "width_mm": null
+    }
+  ]
+}
