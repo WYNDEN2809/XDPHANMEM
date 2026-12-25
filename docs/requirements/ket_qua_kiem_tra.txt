@@ -1,0 +1,30 @@
+PASS OpenAPI 3.1 specification
+
+[1] Valid JSON examples
+PASS building.json -> Building
+PASS wall.json -> Wall
+PASS inspection.json -> Inspection
+PASS image_create_request_min.json -> ImageCreate
+PASS image_create_request_full.json -> ImageCreate
+PASS image_record_response.json -> ImageRecord
+PASS image_record_ai_done.json -> ImageRecord
+
+[2] Missing GPS
+PASS Request without GPS
+PASS Response with null GPS
+
+[3] Invalid JSON examples
+PASS Missing image_license: correctly rejected
+PASS Invalid file extension: correctly rejected
+PASS Invalid wall_code: correctly rejected
+PASS GPS latitude out of range: correctly rejected
+PASS GPS latitude is an empty string: correctly rejected
+PASS Missing response GPS field: correctly rejected
+PASS Invalid defect class: correctly rejected
+PASS Confidence out of range: correctly rejected
+PASS Invalid status: correctly rejected
+PASS File too large: correctly rejected
+PASS Negative distance to wall: correctly rejected
+PASS Unknown classification label
+
+ALL TESTS PASSED
