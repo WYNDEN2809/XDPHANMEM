@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="s02-simple" name="ERD S02">
+    <mxGraphModel dx="1338" dy="774" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="570" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;" value="ERD SkyInspect - S02" vertex="1">
+          <mxGeometry height="38" width="1300" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;" value="Công trình - Tường - Đợt kiểm tra - Ảnh" vertex="1">
+          <mxGeometry height="26" width="1300" x="40" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="building" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;sketch=1;" value="" vertex="1">
+          <mxGeometry height="235" width="280" x="40" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="buildingh" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Công trình (BUILDING)" vertex="1">
+          <mxGeometry height="36" width="280" as="geometry" />
+        </mxCell>
+        <mxCell id="building0" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; building_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="building1" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;building_code" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="building2" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;building_name" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="wall" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;sketch=1;" value="" vertex="1">
+          <mxGeometry height="235" width="280" x="380" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="wallh" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Tường (WALL)" vertex="1">
+          <mxGeometry height="36" width="280" as="geometry" />
+        </mxCell>
+        <mxCell id="wall0" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; wall_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="wall1" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; building_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="wall2" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;wall_code" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="wall3" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;wall_name" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="inspection" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;sketch=1;" value="" vertex="1">
+          <mxGeometry height="235" width="280" x="720" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="inspectionh" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Đợt kiểm tra (INSPECTION)" vertex="1">
+          <mxGeometry height="36" width="280" as="geometry" />
+        </mxCell>
+        <mxCell id="inspection0" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; inspection_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="inspection1" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; wall_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="inspection2" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;inspection_code" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="inspection3" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;inspection_date" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="image" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.25;sketch=1;" value="" vertex="1">
+          <mxGeometry height="235" width="280" x="1060" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="imageh" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Ảnh (IMAGE)" vertex="1">
+          <mxGeometry height="36" width="280" as="geometry" />
+        </mxCell>
+        <mxCell id="image0" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; image_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
+        </mxCell>
+        <mxCell id="image1" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; inspection_id" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="73" as="geometry" />
+        </mxCell>
+        <mxCell id="image2" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;file_name" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="103" as="geometry" />
+        </mxCell>
+        <mxCell id="image3" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;sha256" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="image4" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;gps_lat / gps_lon (tùy chọn)" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="163" as="geometry" />
+        </mxCell>
+        <mxCell id="image5" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;status" vertex="1">
+          <mxGeometry height="28" width="260" x="10" y="193" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="building" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;startArrow=none;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;sketch=1;" target="wall" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="one0" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="1" vertex="1">
+          <mxGeometry height="22" width="24" x="321" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="many0" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="N" vertex="1">
+          <mxGeometry height="22" width="30" x="349" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="wall" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;startArrow=none;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;sketch=1;" target="inspection" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="one1" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="1" vertex="1">
+          <mxGeometry height="22" width="24" x="661" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="many1" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="N" vertex="1">
+          <mxGeometry height="22" width="30" x="689" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="inspection" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.2;startArrow=none;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;sketch=1;" target="image" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="one2" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="1" vertex="1">
+          <mxGeometry height="22" width="24" x="1001" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="many2" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;align=center;" value="N" vertex="1">
+          <mxGeometry height="22" width="30" x="1029" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="PK: khóa chính   |   FK: khóa ngoại   |   1 - N: quan hệ một - nhiều" vertex="1">
+          <mxGeometry height="24" width="1300" x="40" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="Mỗi tường thuộc một công trình; mỗi đợt thuộc một tường; mỗi ảnh thuộc một đợt." vertex="1">
+          <mxGeometry height="28" width="1300" x="40" y="461" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
