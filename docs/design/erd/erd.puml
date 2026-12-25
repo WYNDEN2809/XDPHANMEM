@@ -1,7 +1,19 @@
-' docs/design/erd/erd.puml — Sơ đồ thực thể kết hợp (ERD) PostgreSQL
-' Owner: P1 · Gate: Tuần 2 · Trạng thái: skeleton
+
+' docs/design/erd/erd.puml
+' Project: SkyInspect
+' Owner: P1 - Duong Dinh Kien
+' Jira: SKYIN-8 (T02-P1)
+' Sprint: S02 - G1 Nen tang
 
 @startuml SkyInspect_ERD
+
+hide circle
+skinparam linetype ortho
+
+' ==========================================
+' Users - Existing skeleton
+' ==========================================
+
 entity "users" as users {
   * id : uuid <<PK>>
   --
@@ -9,33 +21,93 @@ entity "users" as users {
   role : varchar
 }
 
+' ==========================================
+' Buildings
+' ==========================================
+
 entity "buildings" as buildings {
   * id : uuid <<PK>>
   --
-  name : varchar
+  * building_code : varchar(50) <<UQ>>
+  * building_name : varchar(200)
 }
+
+' ==========================================
+' Walls
+' ==========================================
 
 entity "walls" as walls {
   * id : uuid <<PK>>
   --
-  building_id : uuid <<FK>>
-  grid_rows : int
-  grid_cols : int
+  * building_id : uuid <<FK>>
+  * wall_code : varchar(50) <<UQ>>
+  * wall_name : varchar(200)
+  grid_rows : int <<nullable>>
+  grid_cols : int <<nullable>>
 }
+
+' ==========================================
+' Inspections
+' ==========================================
 
 entity "inspections" as inspections {
   * id : uuid <<PK>>
   --
-  wall_id : uuid <<FK>>
-  status : varchar
+  * wall_id : uuid <<FK>>
+  * inspection_code : varchar(50) <<UQ>>
+  * inspection_date : date
+  * status : varchar(30)
 }
+
+' ==========================================
+' Images - S02 inspection record
+' ==========================================
 
 entity "images" as images {
   * id : uuid <<PK>>
+  * inspection_id : uuid <<FK>>
   --
-  inspection_id : uuid <<FK>>
-  storage_key : varchar
+  .. File information ..
+  * file_name : varchar(255)
+  * storage_key : varchar(512)
+  * sha256 : char(64)
+  * image_width_px : int
+  * image_height_px : int
+  * file_size_kb : int
+
+  .. Image provenance ..
+  * image_source : text
+  * image_author : varchar(255)
+  * image_license : varchar(100)
+
+  .. Source video ..
+  source_video : varchar(255) <<nullable>>
+  frame_time_s : numeric(12,3) <<nullable>>
+
+  .. Capture metadata ..
+  captured_at : timestamptz <<nullable>>
+  gps_lat : numeric(9,6) <<nullable>>
+  gps_lon : numeric(9,6) <<nullable>>
+  altitude_m : numeric(10,3) <<nullable>>
+  distance_to_wall_m : numeric(10,3) <<nullable>>
+
+  .. AI result ..
+  class_name : varchar(30) <<nullable>>
+  confidence : numeric(5,4) <<nullable>>
+  severity : varchar(20) <<nullable>>
+  ai_comment : text <<nullable>>
+
+  .. Workflow information ..
+  * uploaded_by : varchar(100)
+  reviewed_by : varchar(100) <<nullable>>
+  approved_by : varchar(100) <<nullable>>
+  * status : varchar(30)
+  * created_at : timestamptz
 }
+
+' ==========================================
+' Detections - Existing skeleton
+' ==========================================
 
 entity "detections" as detections {
   * id : uuid <<PK>>
@@ -45,12 +117,20 @@ entity "detections" as detections {
   confidence : float
 }
 
+' ==========================================
+' Reports - Existing skeleton
+' ==========================================
+
 entity "reports" as reports {
   * id : uuid <<PK>>
   --
   inspection_id : uuid <<FK>>
   status : varchar
 }
+
+' ==========================================
+' Audit logs - Existing skeleton
+' ==========================================
 
 entity "audit_logs" as audit_logs {
   * id : uuid <<PK>>
@@ -59,6 +139,10 @@ entity "audit_logs" as audit_logs {
   action : varchar
 }
 
+' ==========================================
+' Relationships
+' ==========================================
+
 buildings ||--o{ walls
 walls ||--o{ inspections
 inspections ||--o{ images
@@ -66,5 +150,37 @@ images ||--o{ detections
 inspections ||--o{ reports
 users ||--o{ audit_logs
 
-' TODO (P1, Tuần 2): Hoàn thiện đầy đủ cột, kiểu dữ liệu, ràng buộc và bảng tracked_defects.
+' ==========================================
+' S02 business constraints
+' ==========================================
+
+note right of images
+  S02 business constraints:
+
+  - JPEG files only (.jpg / .jpeg).
+  - Maximum file size: 20480 KB.
+  - UNIQUE (inspection_id, sha256).
+  - Image dimensions must be positive.
+  - GPS is optional.
+  - Latitude: -90 to 90.
+  - Longitude: -180 to 180.
+  - Distance to wall must be positive
+    when provided.
+  - Confidence: 0 to 1.
+  - AI and review fields remain NULL
+    until results are available.
+end note
+
+note right of inspections
+  Each inspection belongs to one wall.
+  Building is derived through the wall.
+end note
+
+' TODO (Later sprints):
+' - Implement real authentication and user relationships.
+' - Normalize AI results into detections.
+' - Implement review and approval workflow.
+' - Complete database constraints and indexes.
+' - Add tracked_defects.
+
 @enduml
