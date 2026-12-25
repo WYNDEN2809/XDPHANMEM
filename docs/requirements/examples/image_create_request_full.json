@@ -1,0 +1,16 @@
+{
+  "building_code": "BLD-001",
+  "wall_code": "BLD-001-W-N01",
+  "inspection_code": "INS-20261217-01",
+  "file_name": "drone_blockA_north_f000012.jpg",
+  "image_source": "Du lieu gia dinh kiem thu",
+  "image_author": "SkyInspect",
+  "image_license": "TEST_ONLY",
+  "source_video": "drone_blockA_north.mp4",
+  "frame_time_s": 12.0,
+  "captured_at": "2026-12-17T09:30:12+07:00",
+  "gps_lat": 10.7769,
+  "gps_lon": 106.7009,
+  "altitude_m": 15.5,
+  "distance_to_wall_m": 3.0
+}
