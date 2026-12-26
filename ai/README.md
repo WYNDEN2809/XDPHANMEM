@@ -24,3 +24,9 @@ Mô-đun chuẩn bị dữ liệu, kiểm tra chất lượng ảnh, huấn luy�
 - `src/evaluate/`: tính `mAP@0.5`, Precision, Recall, F1 theo từng lớp (`metrics.py`, `report.py`).
 - `weights/`: lưu cục bộ checkpoint mô hình (không commit `*.pt`).
 - `notebooks/`: notebook khảo sát dữ liệu (EDA).
+
+## Sprint S02 – dataset pilot
+
+Dùng [hồ sơ S02](../data/s02/README.md) để tải nguồn công khai, gán nhãn, kiểm tra và build.
+`configs/data.yaml` là template; file sử dụng trên máy sau build là
+`data/processed/s02/data.yaml`. Không train bộ dữ liệu chưa đủ, không dùng ảnh demo.

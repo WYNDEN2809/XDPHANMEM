@@ -97,3 +97,9 @@ Giữ nguyên thứ tự ID; thống nhất với [cấu hình YOLO](ai/configs/
 
 Bàn giao tiếp: T01-P5, T02-P3. Dự kiến 6 giờ (4 giờ chính, 1 giờ kiểm tra chéo, 1 giờ ghép). Không khoanh ảnh, gán nhãn hoặc huấn luyện YOLO trong S01.
 
+
+## SkyInspect S02 – P3
+
+[Hồ sơ bàn giao](data/s02/README.md) · [Nguồn và giấy phép](data/s02/sources.csv) · [Kiểm thử](data/s02/TESTS.md)
+
+Bộ thử gồm 12 ảnh, 34 khung, 2 ảnh nền và 11 nhóm nguồn. Lô 02-A có 3 ảnh demo và 17 khung riêng. Lô [02-B của Nguyễn Huy Đức (P2)](data/s02/BATCH_02B.md) có 6 ảnh và 19 khung để đối chiếu riêng. Ảnh 06 trùng cảnh với `s02_014` ở val. Chờ P3 và P4 rà nhãn.
