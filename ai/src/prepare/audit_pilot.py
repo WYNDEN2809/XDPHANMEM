@@ -3,14 +3,16 @@ import argparse
 import json
 from itertools import combinations
 from pathlib import Path
-from PIL import Image
+
 import yaml
+from PIL import Image
+
 try:
-    from .review_drafts import ROOT, inspect_drafts, CLASSES, SPLITS
     from .normalize import read_labels
+    from .review_drafts import CLASSES, ROOT, SPLITS, inspect_drafts
 except ImportError:
-    from review_drafts import ROOT, inspect_drafts, CLASSES, SPLITS
     from normalize import read_labels
+    from review_drafts import CLASSES, ROOT, SPLITS, inspect_drafts
 
 
 def dhash(path):

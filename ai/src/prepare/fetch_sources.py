@@ -3,7 +3,7 @@ import argparse
 import io
 import sys
 from pathlib import Path
-from urllib.parse import unquote, urlsplit, quote
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 from PIL import Image, ImageOps

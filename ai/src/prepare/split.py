@@ -31,10 +31,12 @@ def load_manifest(path: Path) -> list[dict]:
         urls.add(row["source_url"])
         if row["status"] not in {"pending", "approved", "excluded"}:
             raise ValueError(f"{image_id}: invalid status")
-        if row["status"] == "approved":
-            if (not row["source_url"].startswith("https://") or
-                    not row["license_url"].startswith("https://") or
-                    row["license"] not in LICENSES or not row["author"].strip() or
-                    not row["reviewer"].strip()):
-                raise ValueError(f"{image_id}: missing reviewed attribution/license")
+        if row["status"] == "approved" and (
+            not row["source_url"].startswith("https://")
+            or not row["license_url"].startswith("https://")
+            or row["license"] not in LICENSES
+            or not row["author"].strip()
+            or not row["reviewer"].strip()
+        ):
+            raise ValueError(f"{image_id}: missing reviewed attribution/license")
     return rows

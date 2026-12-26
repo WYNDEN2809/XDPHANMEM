@@ -23,3 +23,7 @@ Loại 006 vì chủ yếu là ván mốc, 007 vì là ống nước, 008 vì l�
 - 015 có hai đoạn nứt và bốn vùng ố nghi ẩm. Mô tả của tác giả hỗ trợ nhãn ẩm. Kiểm tra lại các chấm mờ và phần lớp phủ phía dưới.
 - 016 có bảy vùng bong sơn trên tường gạch. Kiểm tra đặc biệt mép mảng bong gần biển số, tránh khoanh lỗ gạch.
 - 017 có chấm tối nhỏ, không thấy khuyết tật mục tiêu rõ ràng. Gán nền bằng TXT rỗng.
+
+## Lô 02-B · 26/12/2026
+
+Nguyễn Huy Đức (P2) cung cấp và gán nhãn 6 ảnh. Xem [phản hồi từng ảnh](BATCH_02B.md) và [nhật ký](review_log.csv). Số 04–09 thuộc lô nhận riêng, không ánh xạ theo số thứ tự vào `s02_004` đến `s02_009`. Ảnh 06 là bản thu nhỏ cùng cảnh với `s02_014`. So sánh 3 khung mới và 1 khung cũ trước khi chọn nhãn. Giữ toàn bộ 19 khung ngoài bộ thử và bộ chính thức.

@@ -1,4 +1,4 @@
-"""Optional integration smoke test: decode train and val using Ultralytics, no training."""
+"""Decode real YOLO data, an isolated pilot, or a review batch without training."""
 import argparse
 import sys
 from pathlib import Path
@@ -6,14 +6,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def decode(dataset_class, data, title, images, labels):
+    dataset = dataset_class(img_path=str(images), data=data, task="detect",
+                            imgsz=640, augment=False, cache=False)
+    expected = {p.stem for p in images.glob("*.jpg")}
+    if not expected or len(dataset) != len(expected) or {Path(p).stem for p in dataset.im_files} != expected:
+        raise ValueError(f"{title}: unexpected or missing images in loader")
+    boxes = 0
+    for index, filename in enumerate(dataset.im_files):
+        sample = dataset[index]
+        label = labels / (Path(filename).stem + ".txt")
+        ids = [int(line.split()[0]) for line in label.read_text().splitlines() if line.strip()]
+        if sorted(sample["cls"].flatten().tolist()) != sorted(ids) or len(sample["bboxes"]) != len(ids):
+            raise ValueError(f"{label.name}: unexpected class IDs or missing boxes")
+        boxes += len(ids)
+    print(f"PASS {title}: decoded {len(dataset)} samples, {boxes} boxes")
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pilot", action="store_true", help="Check pending samples in isolated pilot folder")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", action="store_true", help="Check pending samples in isolated pilot folder")
+    mode.add_argument("--batch-02b", action="store_true", help="Read P2's six photos for review only")
     args = parser.parse_args()
     config = ROOT / "ai/data/processed" / ("s02_pilot" if args.pilot else "s02") / "data.yaml"
-    print("PILOT (unapproved)" if args.pilot else "Approved dataset")
-    if not config.is_file():
-        print("BLOCKED: build S02 with approved train/val data first.", file=sys.stderr)
+    if not args.batch_02b and not config.is_file():
+        print("BLOCKED: build the requested dataset first.", file=sys.stderr)
         return 2
     try:
         import ultralytics
@@ -24,23 +42,19 @@ def main():
         return 2
     try:
         print(f"Ultralytics {ultralytics.__version__}")
-        data = check_det_dataset(str(config), autodownload=False)
-        for split in (("train", "val", "test") if args.pilot else ("train", "val")):
-            dataset = YOLODataset(img_path=data[split], data=data, task="detect",
-                                  imgsz=640, augment=False, cache=False)
-            expected = len(list((config.parent / "images" / split).glob("*.jpg")))
-            if not expected or len(dataset) != expected:
-                raise ValueError(f"{split}: loader count {len(dataset)} != expected {expected}")
-            boxes = 0
-            for index in range(len(dataset)):
-                sample = dataset[index]
-                label = config.parent / "labels" / split / (Path(dataset.im_files[index]).stem + ".txt")
-                ids = [int(line.split()[0]) for line in label.read_text().splitlines() if line.strip()]
-                if sorted(sample["cls"].flatten().tolist()) != sorted(ids):
-                    raise ValueError(f"{label.name}: unexpected class IDs or missing boxes")
-                boxes += len(ids)
-            print(f"PASS {split}: decoded {len(dataset)} samples, {boxes} boxes")
-    except Exception as exc:
+        if args.batch_02b:
+            from check_batch_02b import CLASSES, REVIEW, run
+
+            run(ROOT)
+            folder = ROOT / REVIEW
+            data = {"names": dict(enumerate(CLASSES)), "nc": len(CLASSES)}
+            decode(YOLODataset, data, "02-B (review only)", folder / "images", folder / "labels")
+        else:
+            print("PILOT (unapproved)" if args.pilot else "Approved dataset")
+            data = check_det_dataset(str(config), autodownload=False)
+            for split in (("train", "val", "test") if args.pilot else ("train", "val")):
+                decode(YOLODataset, data, split, Path(data[split]), config.parent / "labels" / split)
+    except (ValueError, OSError, KeyError, RuntimeError, AssertionError) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
     return 0

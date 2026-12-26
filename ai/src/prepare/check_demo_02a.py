@@ -1,9 +1,10 @@
 """Check exact receipt of batch 02-A and prevent demo leakage."""
-from pathlib import Path
 import hashlib
 import json
 from collections import Counter
-from normalize import read_labels, image_hash
+from pathlib import Path
+
+from normalize import image_hash, read_labels
 
 root = Path(__file__).resolve().parents[3]
 folder = root / "data/s02"
@@ -21,7 +22,7 @@ for row in rows:
     label = folder / "demo_labels" / (name + ".txt")
     ids = read_labels(label)
     lines = label.read_text().splitlines()
-    if lines != row["received"] or len(set(tuple(map(float, line.split())) for line in lines)) != len(lines):
+    if lines != row["received"] or len({tuple(map(float, line.split())) for line in lines}) != len(lines):
         raise ValueError(name + ": modified or duplicate annotations")
     counts.update(ids)
 if len(hashes) != 3 or counts != {0: 1, 1: 1, 2: 15}:

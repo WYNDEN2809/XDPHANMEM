@@ -1,7 +1,9 @@
 """Build a separate, explicitly unapproved loader fixture from real S02 photos."""
 import shutil
+
 import yaml
-from review_drafts import ROOT, inspect_drafts, CLASSES, SPLITS
+from review_drafts import CLASSES, ROOT, SPLITS, inspect_drafts
+
 
 def build_pilot(root=ROOT):
     result = inspect_drafts(root)

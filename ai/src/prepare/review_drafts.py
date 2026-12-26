@@ -1,16 +1,16 @@
 """Review local S02 JPEG/TXT drafts without including them in a training dataset."""
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
-import argparse
 
 try:
     from .normalize import image_hash, read_labels
-    from .split import load_manifest, SPLITS
+    from .split import SPLITS, load_manifest
     from .validate_dataset import CLASSES
 except ImportError:
     from normalize import image_hash, read_labels
-    from split import load_manifest, SPLITS
+    from split import SPLITS, load_manifest
     from validate_dataset import CLASSES
 
 ROOT = Path(__file__).resolve().parents[3]

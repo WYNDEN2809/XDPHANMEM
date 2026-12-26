@@ -1,4 +1,21 @@
-# S02 P3 · V5 · 25/12/2026
+# S02 P3 · V6 · 26/12/2026
+
+Đối chiếu [lô 02-B của Nguyễn Huy Đức (P2)](BATCH_02B.md) trên Linux CPU, Python 3.12, Ultralytics 8.3.228 và PyTorch 2.6.0+cpu. Tất cả 6 ảnh giải mã được, giữ nguyên 19 khung trong tệp nhãn nhận. So sánh 6 × (12 ảnh thử + 3 ảnh demo) bằng dHash 64 bit ở ngưỡng 6. Chỉ có ảnh 06 trùng cảnh với s02_014 ở val. Đối chiếu lại bằng mắt. Không dùng dHash để xác nhận độc lập tuyệt đối.
+
+```text
+python -m unittest discover -s ai/tests -v     22/22 OK
+ruff check ai/src rag/src                     PASS
+check_batch_02b.py --require-pilot            6 pairs, 19 boxes, 90 comparisons, 1 flag
+check_yolo_load.py --batch-02b                PASS 6 samples, 19 boxes (review only)
+check_yolo_load.py --pilot                    PASS train 5/5, val 4/14, test 3/15 (images/boxes)
+check_demo_02a.py                             PASS 3 images, 17 boxes
+audit_pilot.py                                PASS 47 cross-split comparisons, 0 flags
+validate_dataset.py                           exit 2, no approved train/val
+```
+
+Đã thử trang HTML ở bề rộng 1440 và 390 px. Sáu ảnh hiển thị được, ảnh 07 đúng chiều, bật tắt từng lớp khung ở ảnh 06 và chuyển ảnh bằng phím mũi tên đều đạt. [Kết quả chi tiết](batch_02b_report.json).
+
+## Bộ thử V5 được giữ nguyên
 
 | Tập | Ảnh | Nhóm | Nền | Khung nứt | Khung ẩm | Khung bong | Tổng khung |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,32 +28,4 @@
 
 Đối chiếu 12 cặp với 4 thư mục phân công đạt. Tách nhóm đạt, không trùng pixel giải mã với demo hoặc giữa các ảnh. Kiểm tra 47 cặp khác tập bằng dHash 64 bit, ngưỡng 6, không có cảnh báo. Vẫn cần kiểm tra bằng mắt nếu hai tên nhóm chỉ cùng công trình.
 
-Kết quả trên Linux CPU với Python 3.12 và torch 2.6.0+cpu. Loader kiểm tra số ảnh và ID lớp trong từng ảnh. Chưa đánh giá độ chính xác mô hình.
-
-```text
-test_duplicate_pixels (test_s02_dataset.DatasetTests.test_duplicate_pixels) ... ok
-test_group_leakage (test_s02_dataset.DatasetTests.test_group_leakage) ... ok
-test_invalid_bbox (test_s02_dataset.DatasetTests.test_invalid_bbox) ... ok
-test_missing_label (test_s02_dataset.DatasetTests.test_missing_label) ... ok
-test_pilot_extra_file (test_s02_dataset.DatasetTests.test_pilot_extra_file) ... ok
-test_pilot_snapshot_integrity (test_s02_dataset.DatasetTests.test_pilot_snapshot_integrity) ... ok
-test_pilot_stale_label (test_s02_dataset.DatasetTests.test_pilot_stale_label) ... ok
-test_unreviewed_excluded (test_s02_dataset.DatasetTests.test_unreviewed_excluded) ... ok
-test_valid_build_and_background (test_s02_dataset.DatasetTests.test_valid_build_and_background) ... ok
-test_truncated (test_stage_candidates.CandidateTests.test_truncated) ... ok
-test_valid_original (test_stage_candidates.CandidateTests.test_valid_original) ... ok
-test_wrong_dimensions (test_stage_candidates.CandidateTests.test_wrong_dimensions) ... ok
-test_wrong_hash (test_stage_candidates.CandidateTests.test_wrong_hash) ... ok
-
-----------------------------------------------------------------------
-Ran 13 tests in 0.097s
-
-OK
-Ultralytics 8.3.228
-PASS train: decoded 5 samples, 5 boxes
-PASS val: decoded 4 samples, 14 boxes
-PASS test: decoded 3 samples, 15 boxes
-PASS 02-A: 3 images, 17 boxes {0: 1, 2: 15, 1: 1}
-```
-
-validate_dataset.py trả mã 2 đúng theo quy tắc chỉ xuất ảnh được duyệt. Hiện 12 pending, 0 approved và 5 excluded. Chưa có xác nhận P4. Xem draft_validation_report.json, pilot_integrity_report.json và validation_report.json. Hướng dẫn tái lập nằm trong README.md cùng thư mục.
+Không có mẫu mới được duyệt. 12 ảnh thử chờ rà và 5 ứng viên bị loại thuộc danh sách V5. 02-A và 02-B có hồ sơ riêng. Chưa có xác nhận P4 hoặc kết quả huấn luyện. Xem [quy trình kiểm tra](README.md).

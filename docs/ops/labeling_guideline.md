@@ -24,3 +24,9 @@
 - Ảnh không có cả ba lớp: TXT rỗng sau kiểm tra; ảnh chưa rõ phải để pending.
 - Xuất YOLO detection, 5 trường mỗi dòng. Đối chiếu nhãn theo ảnh gốc đã chuẩn hóa chiều EXIF.
 - Xem mẫu tại [data/s02/demo_labels](../../data/s02/demo_labels), quy trình giao lô và kiểm tra tại [data/s02/README.md](../../data/s02/README.md).
+
+## 4. Nhãn do thành viên trả về
+
+Đối chiếu theo nội dung và nhóm nguồn. Không dùng hai chữ số đầu tên ảnh để suy ra ID của bộ thử. Kiểm tra chiều ảnh mà người gán nhìn thấy trước khi xoay EXIF. Nếu người gán đã khoanh trên ảnh đứng thì chỉ xoay ảnh về chiều đứng một lần, giữ nguyên tọa độ chuẩn hóa. Khi có hai cách khoanh cùng một cảnh, giữ riêng hai bản đến lúc chốt. Không cộng dồn các khung hay đưa ảnh thu nhỏ sang tập khác.
+
+Xem [lô 02-B do P2 cung cấp](../../data/s02/BATCH_02B.md) cho trường hợp ảnh 06 trùng cảnh ở kích thước khác, ảnh 07 có EXIF 6 và ảnh 09 ngoài phạm vi tường.

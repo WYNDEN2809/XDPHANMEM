@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]

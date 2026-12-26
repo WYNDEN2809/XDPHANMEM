@@ -1,6 +1,6 @@
 # SkyInspect S02 · P3 · Bàn giao T03-P3
 
-Ngày 25/12/2026. [Báo cáo thử](TESTS.md) · [Ghi chú từng ảnh](DRAFT_ANNOTATIONS.md) · [Nguồn](sources.csv) · [Nhật ký](review_log.csv)
+Ngày 26/12/2026. [Lô 02-B của P2](BATCH_02B.md) · [Báo cáo thử](TESTS.md) · [Ghi chú từng ảnh](DRAFT_ANNOTATIONS.md) · [Nguồn](sources.csv) · [Nhật ký](review_log.csv)
 
 12 cặp đang chờ duyệt, 5 ứng viên loại. Ảnh demo S01 và nhãn minh họa trong demo_labels được giữ riêng. Số trong draft_validation_report.json là số nháp. validation_report.json chỉ tính mẫu được nhóm duyệt.
 
@@ -30,7 +30,7 @@ Nếu thay nhãn gốc, đổi tên thư mục s02_pilot cũ để lưu bản tr
 - Không đưa ảnh demo vào manifest đã duyệt. Ảnh không rõ giữ pending hoặc excluded, không gán nền.
 - Khi phân phối ảnh, phải kèm tên tác giả, link nguồn, link giấy phép, chỉ rõ chuyển đổi JPEG/chuẩn hóa EXIF và tuân thủ điều kiện share-alike tương ứng. Không commit ảnh/dataset lớn lên Git.
 
-## 3. Lô 02 đã chuẩn bị, chưa gửi
+## 3. Phân công ban đầu cho bộ thử
 
 Các thư mục cạnh XDPHANMEM trong Lo_02 chứa ảnh sạch, nhãn đề xuất, ảnh xem trước và ghi công. P1 nhận 001, 002, 005. P2 nhận 003, 009, 014, 017. P4 nhận 004, 015. P5 nhận 011, 013, 016. P3 đối chiếu bản trả về với ảnh gốc, ghi sai lệch và phản hồi trong review_log.csv. P4 rà thứ Bảy 26/12/2026 theo khung giờ nhóm. Nếu hết khung giờ chưa phản hồi, ghi lại tình trạng thực tế theo quy định thẻ. Không đánh dấu hoàn tất trước thời hạn.
 
@@ -76,6 +76,6 @@ Script gọi YOLODataset để đọc toàn bộ train và val (tham khảo [Ult
 
 ## 6. Lô 02-A và bàn giao
 
-Lô 02-A trả về gồm 3 ảnh trùng từng byte với demo S01. Xem [đối chiếu](demo_labels/README.md) và mở So_sanh_02A.html từ gốc dự án. Giữ riêng 17 khung, không cộng vào 34 khung pilot. Chưa có phản hồi của các thành viên cho 12 ID công khai. Bốn thư mục phân công có sẵn trong ZIP, chưa gửi. Các ảnh, nhãn và bản xem trước thuộc gói bàn giao riêng. Để kiểm tra trên bản clone, chép ba thư mục raw, annotations và processed từ ai/data của gói V5 sang ai/data của bản clone sạch.
+Lô 02-A trả về gồm 3 ảnh trùng từng byte với demo S01. Xem [đối chiếu](demo_labels/README.md) và mở So_sanh_02A.html từ gốc dự án. Giữ riêng 17 khung, không cộng vào 34 khung pilot. Lô [02-B](BATCH_02B.md) do Nguyễn Huy Đức (P2) cung cấp và gán nhãn. Chỉ ảnh 06 khớp cảnh `s02_014`. Không coi lô này là xác nhận cho toàn bộ các ID được phân công. Giữ 19 khung nhận được ngoài thống kê bộ thử. Bốn thư mục phân công ban đầu nằm trong gói V5. Các ảnh, nhãn và bản xem trước thuộc gói bàn giao riêng. Để kiểm tra trên bản clone, chép ba thư mục raw, annotations và processed từ ai/data của gói V5 sang ai/data của bản clone sạch.
 
 Xem [báo cáo](TESTS.md) và [thông tin bổ sung](CANDIDATES_NEXT.md). Giữ nguyên test Công trình C cho giai đoạn sau. Tập test công khai chỉ phục vụ kiểm tra dữ liệu. Không huấn luyện hoặc dùng kết quả nạp để kết luận độ chính xác.
