@@ -20,3 +20,10 @@ Mô-đun nghiên cứu và lập báo cáo khuyết tật cục bộ bằng **bg
 1. Đọc thiết kế pipeline tại [../docs/design/rag_pipeline_design.md](../docs/design/rag_pipeline_design.md).
 2. Kiểm tra cấu hình cơ sở trong `configs/rag.yaml` và mẫu prompt tại `prompts/report_vi.md`.
 3. Dữ liệu vector lưu cục bộ tại `chroma_data/` (đã loại trừ trong `.gitignore`).
+
+## Sản phẩm S02 (T02-P4) — Bảng nguồn, lược đồ và hai mẫu nhận xét có nguồn
+
+- [knowledge_base/guidelines/sources.md](knowledge_base/guidelines/sources.md) — bảng nguồn RAG cho 3 nhóm khuyết tật tường (`DOC-01`–`DOC-03`, `SRC-001`–`SRC-011`) và quy tắc sử dụng khi viết nhận xét.
+- [examples/sample_reports.md](examples/sample_reports.md) — hai mẫu nhận xét giả định (Mẫu 01 đủ căn cứ dấu hiệu thấm nước, Mẫu 02 thiếu chuẩn đo chiều rộng vết nứt) và điểm đối chiếu cho P5.
+- [schemas/report_schema.json](schemas/report_schema.json) — JSON Schema (Draft 2020-12) kiểm tra cấu trúc nhận xét 4 trường kèm thông tin truy nguồn và cờ `review_required`.
+- [../docs/test/reports/test_results.md](../docs/test/reports/test_results.md) — báo cáo kiểm thử lược đồ `report_schema.json` (12/12 ca đạt).
