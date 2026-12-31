@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+import yaml
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/prepare"))
@@ -18,7 +19,7 @@ REPO = Path(__file__).resolve().parents[2]
 
 class DatasetTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
+        self.tmp = tempfile.TemporaryDirectory(prefix="SkyInspect S02 ")
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         for d in ("data/s02", "ai/configs", "ai/data/splits", "anh_mau"):
@@ -53,7 +54,10 @@ class DatasetTests(unittest.TestCase):
         output = build(self.root, pairs, cfg)
         self.assertTrue((output/"images/train/image0.jpg").is_file())
         self.assertTrue((output/"labels/test/image2.txt").is_file())
-        self.assertIn(str(output), (output/"data.yaml").read_text())
+        # Compare parsed paths, including Windows 8.3 aliases, spaces and YAML quoting.
+        stored = yaml.safe_load((output / "data.yaml").read_text(encoding="utf-8"))["path"]
+        self.assertTrue(Path(stored).is_absolute())
+        self.assertEqual(Path(stored).resolve(), output.resolve())
 
     def test_pilot_snapshot_integrity(self):
         build_pilot(self.root)
