@@ -33,3 +33,9 @@ s02_017,AI-assisted draft,AI visual check,2026-12-25,review_required,"Wall textu
 07_damp_mold_wall,Nguyễn Huy Đức (P2),AI comparison,2026-12-26,pending,02-B · Ảnh dọc sau khi xoay 90° theo EXIF. Có các đốm sẫm dọc góc tường và sát nền.,Phân biệt mốc với vết ố. Kiểm tra mép trần và vùng sát chân tường trước khi chốt lớp 1.,pending P3/P4
 08_peeling_derelict_house,Nguyễn Huy Đức (P2),AI comparison,2026-12-26,pending,02-B · Hai khung đánh dấu vùng bong trên tường phải và phần tường phía trên lò sưởi.,Rà các mảng rời bên trái và mép phải ngoài khung 1. Không gán phần tường sáng nếu chưa thấy mất lớp phủ.,pending P3/P4
 09_peeling_garage_door,Nguyễn Huy Đức (P2),AI comparison,2026-12-26,excluded,"02-B · Bề mặt là cửa gara, nằm ngoài phạm vi tường của dự án.",Giữ làm ví dụ ngoài phạm vi. Không chuyển thành ảnh nền. Đề nghị thay bằng ảnh tường bong sơn.,out of scope
+04_crack_church_wall,Nguyễn Huy Đức (P2),Metadata check,2026-12-29,pending,02-B · Bổ sung nguồn từ ai/data/manifest.csv,A.-K. D. · CC BY-SA 4.0. Chờ đối chiếu khung.,"source verified, labels pending"
+s02_011,,,2026-12-29,awaiting_return,"02-C · Phân công P5, chưa có tệp trả về","Chờ khung YOLO hoặc xác nhận nền, ghi ảnh khó và câu hỏi nếu có.",pending
+s02_013,,,2026-12-29,awaiting_return,"02-C · Phân công P5, chưa có tệp trả về","Chờ khung YOLO hoặc xác nhận nền, ghi ảnh khó và câu hỏi nếu có.",pending
+s02_016,,,2026-12-29,awaiting_return,"02-C · Phân công P5, chưa có tệp trả về","Chờ khung YOLO hoặc xác nhận nền, ghi ảnh khó và câu hỏi nếu có.",pending
+s02_004,,,2026-12-29,awaiting_return,"02-D · Phân công P4, chưa có tệp trả về","Chờ khung YOLO hoặc xác nhận nền, ghi ảnh khó và câu hỏi nếu có.",pending
+s02_015,,,2026-12-29,awaiting_return,"02-D · Phân công P4, chưa có tệp trả về","Chờ khung YOLO hoặc xác nhận nền, ghi ảnh khó và câu hỏi nếu có.",pending

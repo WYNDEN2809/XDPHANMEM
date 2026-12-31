@@ -49,6 +49,8 @@ data/**
 !data/s02/*.csv
 !data/s02/*.json
 !data/s02/*.md
+!data/s02/So_sanh_02A.html
+data/s02/PR.md
 !data/s02/demo_labels/
 !data/s02/demo_labels/*.txt
 !data/s02/demo_labels/README.md

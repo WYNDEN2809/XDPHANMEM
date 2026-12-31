@@ -27,11 +27,11 @@
       "status": "pending",
       "split": null,
       "observation": "Hai khung bám theo vết nứt cạnh cửa sổ.",
-      "feedback": "Kiểm tra chỗ nối giữa hai khung và phân biệt với mạch đá. Bổ sung liên kết nguồn và giấy phép.",
-      "source_url": null,
-      "author": null,
-      "license": null,
-      "license_url": null
+      "feedback": "Kiểm tra chỗ nối giữa hai khung và phân biệt với mạch đá. Đã đối chiếu nguồn với manifest của P2.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:St_Columba's_Protestant_Church_crack_in_North_wall_close-up.jpg",
+      "author": "A.-K. D.",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
       "name": "05_crack_mountainscape",

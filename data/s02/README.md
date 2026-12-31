@@ -76,6 +76,28 @@ Script gọi YOLODataset để đọc toàn bộ train và val (tham khảo [Ult
 
 ## 6. Lô 02-A và bàn giao
 
-Lô 02-A trả về gồm 3 ảnh trùng từng byte với demo S01. Xem [đối chiếu](demo_labels/README.md) và mở So_sanh_02A.html từ gốc dự án. Giữ riêng 17 khung, không cộng vào 34 khung pilot. Lô [02-B](BATCH_02B.md) do Nguyễn Huy Đức (P2) cung cấp và gán nhãn. Chỉ ảnh 06 khớp cảnh `s02_014`. Không coi lô này là xác nhận cho toàn bộ các ID được phân công. Giữ 19 khung nhận được ngoài thống kê bộ thử. Bốn thư mục phân công ban đầu nằm trong gói V5. Các ảnh, nhãn và bản xem trước thuộc gói bàn giao riêng. Để kiểm tra trên bản clone, chép ba thư mục raw, annotations và processed từ ai/data của gói V5 sang ai/data của bản clone sạch.
+Lô 02-A trả về gồm 3 ảnh trùng từng byte với demo S01. Xem [đối chiếu](demo_labels/README.md) và mở [So_sanh_02A.html](So_sanh_02A.html). Giữ riêng 17 khung, không cộng vào 34 khung pilot. Lô [02-B](BATCH_02B.md) do Nguyễn Huy Đức (P2) cung cấp và gán nhãn. Chỉ ảnh 06 khớp cảnh `s02_014`. Không coi lô này là xác nhận cho toàn bộ các ID được phân công. Giữ 19 khung nhận được ngoài thống kê bộ thử. Bốn thư mục phân công ban đầu nằm trong gói V5. Các ảnh, nhãn và bản xem trước thuộc gói bàn giao riêng. Để kiểm tra trên bản clone, chép ba thư mục raw, annotations và processed từ ai/data của gói V5 sang ai/data của bản clone sạch.
 
 Xem [báo cáo](TESTS.md) và [thông tin bổ sung](CANDIDATES_NEXT.md). Giữ nguyên test Công trình C cho giai đoạn sau. Tập test công khai chỉ phục vụ kiểm tra dữ liệu. Không huấn luyện hoặc dùng kết quả nạp để kết luận độ chính xác.
+
+## 7. Rà lại sau S02 · SKYIN-10
+
+Ngày 29/12/2026, chưa ghi nhận tệp trả về 02-C (P5) và 02-D (P4). Các dòng `awaiting_return` chỉ là phân công. P5 có 011, 013, 016. P4 có 004, 015. Mỗi người còn nhận ba ảnh demo riêng. Không đưa ảnh demo vào các tập. Nguồn 04 đã đồng bộ với manifest của P2. 06 chỉ để đối chiếu với 014 ở val, không tạo ảnh học mới. Loại 09 khỏi phạm vi tường.
+
+Mở phiếu ngoại tuyến trong gói V7. P4 làm 02-D trước khi xem nhãn nháp. P3 và P4 mỗi người rà 12 cặp độc lập. Ưu tiên 003, 005, 009, 014, 015 và 016. Mỗi người xuất một JSON sau khi rà xong. Phiếu ghi vai trò tự khai, cần xác nhận đúng người gửi. Đặt hai phiếu và thư mục `tra_ve` cạnh dự án hoặc thay đường dẫn ở ví dụ. Chỉ để JSON của 02-C, 02-D trong thư mục này.
+
+```powershell
+python ai/src/prepare/close_s02.py --returns ../tra_ve
+python ai/src/prepare/close_s02.py --p3 ../S02_P3.json --p4 ../S02_P4.json
+```
+
+Mỗi lần chạy ghi báo cáo cục bộ tại `ai/data/processed/s02_receipts/report.json`. Có thể kết hợp ba tham số. Kiểm tra khung chưa ghép, thời gian và ghi chú trước khi thêm `--apply` vào lệnh. Chỉ P3 thực hiện bước này. Tệp trả về được đối chiếu theo lớp và IoU từ 0,5, đánh số khung từ 0. Kết quả tự động không thay đổi nhãn nguồn. Bộ so sánh giữ nguyên các ảnh chưa thống nhất ở trạng thái chờ. Chỉ cập nhật `approved` khi cả hai phiếu đồng ý với cùng phiên bản ảnh, nguồn và nhãn. Không dùng lại phiếu cũ sau khi sửa nhãn. Nếu phải chỉnh khung, tái tạo phiếu và rà lại.
+
+Khi có đủ ảnh train và val đã duyệt, chạy hai lệnh sau từ thư mục dự án.
+
+```powershell
+python ai/src/prepare/validate_dataset.py --build --report data/s02/validation_report.json
+if ($LASTEXITCODE -eq 0) { python ai/src/prepare/check_yolo_load.py }
+```
+
+Bộ thử w0 trước đây tách riêng. Chỉ dùng như bằng chứng chạy thử. Sau khi duyệt cần kiểm tra lại cỡ mẫu, bổ sung nguồn thực địa và huấn luyện lại trên bộ chính thức trước khi báo cáo kết quả chính thức.

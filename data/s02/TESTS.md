@@ -29,3 +29,10 @@ validate_dataset.py                           exit 2, no approved train/val
 Đối chiếu 12 cặp với 4 thư mục phân công đạt. Tách nhóm đạt, không trùng pixel giải mã với demo hoặc giữa các ảnh. Kiểm tra 47 cặp khác tập bằng dHash 64 bit, ngưỡng 6, không có cảnh báo. Vẫn cần kiểm tra bằng mắt nếu hai tên nhóm chỉ cùng công trình.
 
 Không có mẫu mới được duyệt. 12 ảnh thử chờ rà và 5 ứng viên bị loại thuộc danh sách V5. 02-A và 02-B có hồ sơ riêng. Chưa có xác nhận P4 hoặc kết quả huấn luyện. Xem [quy trình kiểm tra](README.md).
+
+## Rà sau S02 · 29/12/2026
+
+- Kiểm thử Linux Python 3.12 đạt 22/22 ca cũ và 4/4 ca bổ sung. Đã thay so sánh chuỗi YAML bằng so sánh đường dẫn tuyệt đối sau khi phân giải và thử thư mục có khoảng trắng. Đã cấu hình CI Windows và Linux, chưa có kết quả chạy Windows.
+- Lô 02-A đạt 3 ảnh, 17 khung. Lô 02-B đạt 6 ảnh, 19 khung. Rà 90 cặp, đúng một cảnh trùng 06 với 014. Pilot nạp 5/4/3 ảnh và 5/14/15 khung theo thứ tự train, val, test. Chỉ kiểm tra nạp tệp, không đánh giá mô hình trên test.
+- Bộ thật hiện 0 duyệt, 12 chờ, 5 bị loại. Kiểm tra trả mã 2, lệnh build bị chặn và chưa tạo thư mục chính thức. Chỉ fixture nhân tạo chạy thành công đường build và loader chính thức. Chưa đủ điều kiện đóng thẻ.
+- Đối chiếu P2 đạt kiểm tra tĩnh Docker Compose v2.39.4 với bản sao cấu hình mẫu. Không truy cập được Docker Engine để xác nhận Postgres, MinIO, khởi động lại và extension uuid-ossp. P1 và P2 vẫn cần xác nhận lựa chọn pgsty/silo.

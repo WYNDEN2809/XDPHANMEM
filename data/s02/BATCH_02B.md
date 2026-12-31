@@ -19,7 +19,7 @@
 
 | Ảnh | Nhận xét | Việc cần rà |
 |---|---|---|
-| 04 | Hai khung bám theo vết nứt cạnh cửa sổ. | Kiểm tra chỗ nối giữa hai khung và phân biệt với mạch đá. Bổ sung liên kết nguồn và giấy phép. |
+| 04 | Hai khung bám theo vết nứt cạnh cửa sổ. | Kiểm tra chỗ nối giữa hai khung và phân biệt với mạch đá. Đã đối chiếu nguồn với manifest của P2. |
 | 05 | Năm khung đánh dấu các đoạn chính. Một số nhánh mảnh chạy tiếp ở nửa phải. | Rà đoạn nối giữa khung 1 và 3, nhánh bên phải và cuối khung 4. Tách đường rạn khỏi vệt bẩn. |
 | 06 | Trùng cảnh với s02_014 ở val. P2 khoanh ba mảng rời, bản thử khoanh một dải. | Đối chiếu ba vùng với khung cũ. Chỉ giữ một phiên bản sau khi thống nhất ranh giới và dấu hiệu ẩm. |
 | 07 | Ảnh dọc sau khi xoay 90° theo EXIF. Có các đốm sẫm dọc góc tường và sát nền. | Phân biệt mốc với vết ố. Kiểm tra mép trần và vùng sát chân tường trước khi chốt lớp 1. |
@@ -30,13 +30,13 @@ Các nhận xét trên là kết quả đối chiếu có hỗ trợ của AI, c
 
 **Ảnh 06** có kích thước 2080 × 1560. Ảnh `s02_014` ở val có kích thước 4160 × 3120. Hai ảnh có dHash cách nhau 0 bit, cùng đường viền vết hư hại và cùng chân tường khi xem trực tiếp. Giữ nhóm `kebabknight_rising_damp` ở val. P2 khoanh sát ba mảng rời, bản thử khoanh cả dải. Khi nhóm chốt, chọn một cách khoanh trên ảnh chuẩn. Không cộng thành bốn khung và không tạo mẫu mới.
 
-## Nguồn ảnh cần P2 xác nhận
+## Nguồn ảnh từ manifest của P2
 
-Phiếu ghi Wikimedia Commons và dẫn đến `ai/data/manifest.csv`, nhưng tệp này không kèm trong ZIP nhận được. Các liên kết dưới đây là kết quả tra cứu theo mô tả, kích thước, EXIF khi có và hình ảnh tham chiếu. Cần đối chiếu với manifest gốc trước khi dùng cho huấn luyện hoặc chia sẻ ra ngoài. Ảnh chuyển đổi giữ điều kiện giấy phép tương ứng của ảnh gốc.
+Tệp ZIP khi tiếp nhận không kèm manifest. Bản trên [nhánh chính](../../ai/data/manifest.csv) tại `1b38720` đã bổ sung nguồn 04. Việc đối chiếu nguồn không thay cho phê duyệt khung. Ảnh chuyển đổi giữ điều kiện giấy phép tương ứng của ảnh gốc.
 
 | Ảnh | Tệp tham chiếu trên Commons | Tác giả ảnh | Giấy phép |
 |---|---|---|---|
-| 04 | Chưa xác minh | Chờ P2 bổ sung | Chưa xác minh |
+| 04 | [St Columba’s Protestant Church, vết nứt tường phía bắc](<https://commons.wikimedia.org/wiki/File:St_Columba's_Protestant_Church_crack_in_North_wall_close-up.jpg>) | A.-K. D. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 05 | [Cracks in wall form mountainscape.jpg](<https://commons.wikimedia.org/wiki/File:Cracks_in_wall_form_mountainscape.jpg>) | Jidanni | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | 06 | [Rising-damp.jpg](<https://commons.wikimedia.org/wiki/File:Rising-damp.jpg>) | Kebabknight | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | 07 | [Mold on wall2.jpg](<https://commons.wikimedia.org/wiki/File:Mold_on_wall2.jpg>) | שי אבידן | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
