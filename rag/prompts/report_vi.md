@@ -1,15 +1,19 @@
-<!-- rag/prompts/report_vi.md — Mẫu prompt tạo nháp báo cáo tiếng Việt -->
-<!-- Owner: P4 · Gate: Tuần 1–3 · Prompt Version: v0.1.0 · Trạng thái: skeleton -->
+# SkyInspect · Nhận xét sơ bộ bằng tiếng Việt · v0.2.0
 
-# Prompt tạo báo cáo khuyết tật (Tiếng Việt) — v0.1.0
+Viết ba câu ngắn gọn bằng tiếng Việt cho người kiểm tra tường. Trả về JSON.
+Ảnh chỉ có những dấu hiệu được nêu trong câu hỏi cuối. Các đoạn tham khảo có thể không liên quan. Không tóm tắt danh sách tài liệu.
+Mã nguồn chỉ xuất hiện trong mảng riêng cho mỗi ý. Không thêm số đo hoặc nguyên nhân chưa xác minh.
 
-> **Quy tắc bắt buộc:** Chỉ sử dụng thông tin trong bản ghi đầu vào và ngữ cảnh truy xuất (`top_k = 5`). Không tự suy diễn kích thước thực tế (mm/m²) hoặc tọa độ GPS nếu đầu vào đánh dấu thiếu.
+- reasoning: Một câu về các dấu hiệu trong ảnh.
+- reasoning_sources: Chọn mã mô tả từng dấu hiệu quan sát được.
+- recommendation: Một câu đề nghị kiểm tra tại chỗ.
+- recommendation_sources: Chọn mã hướng dẫn kiểm tra hoặc đo.
+- confidence: Một câu nêu giới hạn của ảnh, không cho điểm.
 
-## Cấu trúc đầu ra yêu cầu (JSON / Schema cố định)
+## not_applicable
 
-- `REASONING`: lập luận ngắn gọn có trích mã nguồn ngữ cảnh truy xuất.
-- `SEVERITY`: một trong 3 mức `low` | `medium` | `high` (được đối chiếu độc lập bởi `severity_rules.py`).
-- `RECOMMENDATION`: khuyến nghị theo dõi/xử lý gắn nguồn tài liệu hướng dẫn.
-- `CONFIDENCE`: điểm tự đánh giá trong `[0.0, 1.0]` (chỉ dùng làm tín hiệu giám sát với ngưỡng `τ = 0.70`).
+Nếu câu hỏi về thấm, chỉ xem xét vệt ố và bong sơn, ưu tiên kiểm tra quanh cửa sổ. Bỏ qua tài liệu về kết cấu.
 
-<!-- TODO (P4, Tuần 1–3): Hoàn thiện nội dung system prompt, user prompt template và 2 ví dụ thiếu số đo. -->
+## missing_scale
+
+Với nứt chéo ở góc cửa, nêu dấu hiệu cần kiểm tra thêm. Đề nghị người có chuyên môn khảo sát nguyên nhân và dùng thẻ so sánh tại vị trí rộng nhất. Dẫn hai nguồn trong recommendation_sources theo thứ tự khảo sát, đo đạc. Trong confidence, chỉ giải thích vì sao chưa thể quy đổi bề rộng vết nứt sang milimét.

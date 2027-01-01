@@ -1,0 +1,94 @@
+{
+  "embedding_model": "bge-m3",
+  "collection": "skyinspect_kb",
+  "count": 11,
+  "quantization": "Q4_K_M",
+  "results": [
+    {
+      "query": "Ảnh rõ nét cho thấy một vệt ố nước kéo dài từ mép dưới cửa sổ xuống tường. Lớp sơn trong vùng ố bong thành từng mảng. Chưa có kết quả kiểm tra tại chỗ. Vệt ố nước và bong sơn có phải dấu hiệu thấm nước không? Cần kiểm tra những vị trí nào?",
+      "top_matches": [
+        {
+          "source_id": "SRC-009",
+          "cosine": 0.713219
+        },
+        {
+          "source_id": "SRC-008",
+          "cosine": 0.707633
+        },
+        {
+          "source_id": "SRC-006",
+          "cosine": 0.70524
+        },
+        {
+          "source_id": "SRC-001",
+          "cosine": 0.682808
+        },
+        {
+          "source_id": "SRC-007",
+          "cosine": 0.675898
+        }
+      ],
+      "model_version": "qwen2.5:3b-instruct-q4_K_M",
+      "prompt_version": "v0.2.0",
+      "latency_ms": 6869.9,
+      "report": {
+        "image_id": "IMG-001",
+        "reasoning": "Ảnh cho thấy vệt ố nước và bong sơn, có thể là dấu hiệu của thấm nước, đặc biệt là khi kết hợp với các dấu hiệu khác. (SRC-006, SRC-009)",
+        "recommendation": "Đi kiểm tra quanh cửa sổ và các vị trí như vết nứt, bê tông rỗ tổ ong, khe cửa sổ, màng chống thấm và đường ống. (SRC-008)",
+        "confidence": "Ảnh chỉ cho thấy dấu hiệu của thấm nước, nhưng cần kiểm tra thêm để xác định nguyên nhân chính xác.",
+        "sources": [
+          "SRC-006",
+          "SRC-008",
+          "SRC-009"
+        ],
+        "severity": "unknown",
+        "review_required": true,
+        "measurement_status": "not_applicable",
+        "width_mm": null
+      }
+    },
+    {
+      "query": "Ảnh cho thấy một đường nứt chạy chéo từ góc trên cửa sổ. Ảnh không có thước tham chiếu, dữ liệu hiệu chuẩn hoặc số đo độc lập. Cần khảo sát gì và đo bề rộng vết nứt như thế nào khi ảnh thiếu chuẩn đo?",
+      "top_matches": [
+        {
+          "source_id": "SRC-005",
+          "cosine": 0.658842
+        },
+        {
+          "source_id": "SRC-001",
+          "cosine": 0.64451
+        },
+        {
+          "source_id": "SRC-004",
+          "cosine": 0.607536
+        },
+        {
+          "source_id": "SRC-008",
+          "cosine": 0.579
+        },
+        {
+          "source_id": "SRC-002",
+          "cosine": 0.547727
+        }
+      ],
+      "model_version": "qwen2.5:3b-instruct-q4_K_M",
+      "prompt_version": "v0.2.0",
+      "latency_ms": 2605.9,
+      "report": {
+        "image_id": "IMG-002",
+        "reasoning": "Ảnh chỉ cho thấy một đường nứt chéo từ góc cửa sổ, nhưng không có thước đo hoặc dữ liệu hiệu chuẩn. Cần kiểm tra thêm tại các vị trí khác để xác định độ rộng của vết nứt. (SRC-001)",
+        "recommendation": "Đề nghị người có chuyên môn khảo sát vết nứt tại vị trí rộng nhất và sử dụng thẻ so sánh để đo bề rộng. (SRC-005, SRC-002)",
+        "confidence": "Ảnh không có thước đo hoặc dữ liệu hiệu chuẩn, nên không thể quy đổi độ rộng vết nứt thành milimét.",
+        "sources": [
+          "SRC-001",
+          "SRC-002",
+          "SRC-005"
+        ],
+        "severity": "unknown",
+        "review_required": true,
+        "measurement_status": "missing_scale",
+        "width_mm": null
+      }
+    }
+  ]
+}
