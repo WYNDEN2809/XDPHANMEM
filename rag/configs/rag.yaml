@@ -20,7 +20,7 @@ generation:
   quantization: Q4_K_M
   temperature: 0.1
   timeout_seconds: 30
-  prompt_version: "v0.1.0"
+  prompt_version: "v0.2.0"
 
 safety:
   confidence_tau: 0.70
