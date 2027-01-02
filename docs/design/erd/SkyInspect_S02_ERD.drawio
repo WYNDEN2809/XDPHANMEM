@@ -16,7 +16,7 @@
         <mxCell id="buildingh" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Công trình (BUILDING)" vertex="1">
           <mxGeometry height="36" width="280" as="geometry" />
         </mxCell>
-        <mxCell id="building0" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; building_id" vertex="1">
+        <mxCell id="building0" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; id" vertex="1">
           <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
         </mxCell>
         <mxCell id="building1" parent="building" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;building_code" vertex="1">
@@ -31,7 +31,7 @@
         <mxCell id="wallh" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Tường (WALL)" vertex="1">
           <mxGeometry height="36" width="280" as="geometry" />
         </mxCell>
-        <mxCell id="wall0" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; wall_id" vertex="1">
+        <mxCell id="wall0" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; id" vertex="1">
           <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
         </mxCell>
         <mxCell id="wall1" parent="wall" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; building_id" vertex="1">
@@ -49,7 +49,7 @@
         <mxCell id="inspectionh" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Đợt kiểm tra (INSPECTION)" vertex="1">
           <mxGeometry height="36" width="280" as="geometry" />
         </mxCell>
-        <mxCell id="inspection0" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; inspection_id" vertex="1">
+        <mxCell id="inspection0" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; id" vertex="1">
           <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
         </mxCell>
         <mxCell id="inspection1" parent="inspection" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; wall_id" vertex="1">
@@ -67,7 +67,7 @@
         <mxCell id="imageh" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;fontSize=15;fontStyle=1;" value="Ảnh (IMAGE)" vertex="1">
           <mxGeometry height="36" width="280" as="geometry" />
         </mxCell>
-        <mxCell id="image0" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; image_id" vertex="1">
+        <mxCell id="image0" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;PK&lt;/b&gt; &amp;nbsp; id" vertex="1">
           <mxGeometry height="28" width="260" x="10" y="43" as="geometry" />
         </mxCell>
         <mxCell id="image1" parent="image" style="html=1;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontColor=#000000;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;" value="&lt;b&gt;FK&lt;/b&gt; &amp;nbsp; inspection_id" vertex="1">
