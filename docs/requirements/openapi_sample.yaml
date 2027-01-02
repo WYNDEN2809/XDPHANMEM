@@ -2,7 +2,7 @@ openapi: 3.1.0
 
 info:
   title: SkyInspect API
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Sample API contract for SKYIN-8 (T02-P1).
     Single-image inspection workflow.
@@ -255,6 +255,16 @@ components:
           type: [number, "null"]
           exclusiveMinimum: 0
 
+    RagReport:
+      description: Report defined by P4. An embedded image_id must match the parent UUID.
+      allOf:
+        - $ref: "../../rag/schemas/report_schema.json"
+        - type: object
+          properties:
+            image_id:
+              type: string
+              format: uuid
+
     ImageRecord:
       type: object
       additionalProperties: false
@@ -363,17 +373,26 @@ components:
             - null
 
         confidence:
+          description: YOLO score only. Flag values below 0.70 for review.
           type: [number, "null"]
           minimum: 0
           maximum: 1
 
         severity:
+          description: Business rules determine severity. Null means pending, unknown means insufficient evidence. Match report severity when present.
           type: [string, "null"]
           enum:
             - low
             - medium
             - high
+            - unknown
             - null
+
+        rag_report:
+          description: Optional for S02 compatibility. Null until a report exists.
+          oneOf:
+            - type: "null"
+            - $ref: "#/components/schemas/RagReport"
 
         ai_comment:
           type: [string, "null"]
