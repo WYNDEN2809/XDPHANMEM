@@ -375,3 +375,34 @@ Kết quả xác nhận JSON phù hợp với lược đồ thiết kế. Chưa 
 - [ ] Ghi nhận kết quả kiểm tra chéo của P2.
 
 Bàn giao tiếp: T03-P1, T03-P2.
+
++### 3.1. Đề xuất tích hợp API, RAG và giao diện S03–S04
+
+- +**Trạng thái dự thảo.** P1 đề xuất, chờ P4 và P5 xác nhận. +[OpenAPI S02](openapi_sample.yaml) vẫn mô tả 28 trường của `ImageRecord`.
+  +Các quy ước mở rộng dưới đây sẽ được triển khai và kiểm thử ở B3 sau khi thống nhất.
+- +| Dữ liệu | Quy ước đề xuất |
+  +|---|---|
+  +| `confidence` | Điểm YOLO từ 0 đến 1. Khi chưa có điểm, trả `null`. Chỉ hiện cờ “Cần xem xét” khi có điểm dưới 0.70. |
+  +| `rag_report` | Báo cáo theo [schema P4](../../rag/schemas/report_schema.json). Cho phép thiếu trường này ở phản hồi S02. Khi tích hợp, trả `null` nếu chưa có báo cáo. |
+  +| `rag_report.confidence` | Nhận định bằng lời, bắt buộc khi có báo cáo. Không quy đổi thành phần trăm. |
+  +| `severity` | `null` khi chưa đánh giá. Khi đã đánh giá, dùng `low`, `medium`, `high` hoặc `unknown` nếu thiếu căn cứ. Giao diện hiện “Chưa xác định” với `unknown`. |
+  +| `rag_report.severity` | Dùng cùng kết quả quy tắc nghiệp vụ với `severity` của ảnh. Khi có báo cáo, hai giá trị phải giống nhau và khác `null`. |
+  +| `image_id` | API dùng UUID. Nếu báo cáo có `image_id`, giá trị phải trùng UUID của ảnh. Mã minh họa như `IMG-001` chỉ dùng trong ví dụ độc lập. |
+  +| `ai_comment` | Giữ nhận xét ngắn của hồ sơ. Hiển thị riêng lập luận, khuyến nghị và nguồn của báo cáo khi có. |
+- +**Khi có báo cáo**, P4 cung cấp đủ `reasoning`, `severity`, `recommendation`, `confidence`, `sources` và `review_required`.
+  +Mỗi báo cáo có ít nhất một mã nguồn dạng `SRC-001`, không lặp và có trong [danh mục nguồn](../../rag/knowledge_base/guidelines/sources.md).
+  +Nếu mức độ là `unknown`, bắt buộc `review_required = true`. Giao diện vẫn báo cần rà soát khi cờ này bật, kể cả khi điểm YOLO cao.
+- +Nếu có `width_mm` thì phải có `measurement_status` và ngược lại.
+- +| measurement_status | width_mm | Điều kiện bổ sung |
+  +|---|---|---|
+  +| `missing_scale` | `null` | `severity = unknown` và `review_required = true` |
+  +| `measured` | Số lớn hơn 0 | Dùng số đo thực tế |
+  +| `not_applicable` | `null` | Không áp dụng phép đo chiều rộng |
+- +**Ví dụ** — YOLO nhận diện vết nứt với điểm 0.82 nhưng ảnh thiếu chuẩn đo.
+  +Giao diện hiển thị điểm 0.82, mức độ “Chưa xác định” và yêu cầu rà soát.
+- +**P5 đối chiếu** [bảng trường giao diện](../design/bang_doi_chieu_truong_s02.md) với mục 3 của S02.
+  +Khi thiếu dữ liệu, dùng “Chưa có GPS”, “Chưa rà soát” và “Chưa duyệt” tương ứng.
+  +Đề xuất ẩn UUID trên màn hình chính, đưa thời điểm chụp, độ cao và khoảng cách vào phần chi tiết ảnh, dùng dấu “—” nếu chưa có giá trị.
+- ## 4. Trạng thái hồ sơ
+
+  | Trạng thái | Ý nghĩa |
