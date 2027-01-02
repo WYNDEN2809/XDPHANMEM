@@ -1,0 +1,67 @@
+{
+  "approved_images": 0,
+  "pending_candidates": 12,
+  "excluded_candidates": 5,
+  "group_and_pair_validation": "NO_DATA",
+  "train_val_nonempty": false,
+  "splits": {
+    "train": {
+      "images": 0,
+      "background": 0,
+      "images_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      },
+      "boxes_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      }
+    },
+    "val": {
+      "images": 0,
+      "background": 0,
+      "images_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      },
+      "boxes_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      }
+    },
+    "test": {
+      "images": 0,
+      "background": 0,
+      "images_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      },
+      "boxes_per_class": {
+        "crack": 0,
+        "damp_seepage": 0,
+        "paint_peeling": 0
+      }
+    }
+  },
+  "warnings": [
+    "train: no approved images",
+    "train: missing crack",
+    "train: missing damp_seepage",
+    "train: missing paint_peeling",
+    "val: no approved images",
+    "val: missing crack",
+    "val: missing damp_seepage",
+    "val: missing paint_peeling",
+    "test: no approved images",
+    "test: missing crack",
+    "test: missing damp_seepage",
+    "test: missing paint_peeling",
+    "Below proposed S02 pilot target (100 images); collect more before training."
+  ],
+  "training_ready": false
+}

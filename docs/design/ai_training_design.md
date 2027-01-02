@@ -1,5 +1,5 @@
 <!-- docs/design/ai_training_design.md — Thiết kế dữ liệu, nhãn, chia tập và huấn luyện YOLO -->
-<!-- Owner: P3 · Gate: Tuần 2, cập nhật Tuần 6 & Tuần 11 · Trạng thái: skeleton -->
+<!-- Owner: P3 · Gate: Tuần 2, cập nhật Tuần 6 & Tuần 11 · Trạng thái: S02 pilot -->
 
 # Thiết kế dữ liệu & huấn luyện AI Detection — SkyInspect
 
@@ -7,9 +7,9 @@
 
 ## 1. Lớp khuyết tật mục tiêu
 
-1. `crack` — Vết nứt.
-2. `damp_seepage` — Ẩm, thấm nước.
-3. `paint_peeling` — Bong tróc sơn.
+- ID 0 · `crack` — Vết nứt.
+- ID 1 · `damp_seepage` — Ẩm, thấm nước.
+- ID 2 · `paint_peeling` — Bong tróc sơn.
 
 ## 2. Chiến lược chia tập (tránh rò rỉ dữ liệu)
 
@@ -17,6 +17,10 @@
 - Tập học (`train`): ảnh công khai chuẩn hóa + ảnh công trình A, B (trừ tường validation).
 - Tập chọn cấu hình (`val`): 1–2 tường giữ riêng từ công trình A, B.
 - Tập kiểm thử (`test`): công trình C giữ tách biệt hoàn toàn, khóa nhãn trước khi đánh giá cuối (Tuần 11–12).
+
+## Bộ thử S02
+
+12 ảnh thuộc 11 nhóm độc lập theo group_id. Hai ảnh cùng nhà khách giữ trong train. Dùng nhóm nguồn để chia trước khi tạo biến thể. Ảnh nền có tệp nhãn rỗng. Dữ liệu YOLO detection gồm ID, tâm x, tâm y, chiều rộng, chiều cao chuẩn hóa. YAML portable đặt cùng cấp images và labels trong ai/data/processed/s02_pilot. [Báo cáo](../../data/s02/TESTS.md) tách kết quả nạp dữ liệu và phê duyệt nhãn. Chưa đủ dữ liệu để huấn luyện.
 
 ## 3. Kế hoạch huấn luyện & đánh giá (TODO — Tuần 2–13)
 

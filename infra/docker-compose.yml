@@ -14,7 +14,7 @@ services:
       - ./init-scripts/01_create_db.sql:/docker-entrypoint-initdb.d/01_create_db.sql:ro
 
   minio:
-    image: minio/minio:latest
+    image: pgsty/silo:latest
     command: server /data --console-address ":9001"
     env_file:
       - .env

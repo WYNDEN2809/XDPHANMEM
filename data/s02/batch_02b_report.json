@@ -1,0 +1,28 @@
+{
+  "batch": "02-B",
+  "provided_by": "Nguyễn Huy Đức (P2)",
+  "annotator": "Nguyễn Huy Đức (P2)",
+  "syntax_and_pairs": "PASS",
+  "images": 6,
+  "boxes": 19,
+  "boxes_per_class": {
+    "crack": 7,
+    "damp_seepage": 6,
+    "paint_peeling": 6
+  },
+  "status": {
+    "pending": 4,
+    "duplicate": 1,
+    "excluded": 1
+  },
+  "added_to_splits": 0,
+  "pilot_checked": true,
+  "compared_pairs": 90,
+  "dhash_flags": [
+    {
+      "image": "06_damp_rising_damp",
+      "match": "pilot/val/s02_014",
+      "distance": 0
+    }
+  ]
+}

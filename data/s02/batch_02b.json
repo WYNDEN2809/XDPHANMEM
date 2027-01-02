@@ -1,0 +1,138 @@
+{
+  "batch": "02-B",
+  "task": "T02-P2",
+  "provided_by": "Nguyễn Huy Đức (P2)",
+  "annotator": "Nguyễn Huy Đức (P2)",
+  "annotation_tool": "makesense.ai",
+  "date": "2026-12-25",
+  "archive": "SkyInspect_S02_Lo02-B_P2.zip",
+  "archive_sha256": "ff32111c7b069081148e8b49bb72388a3f345cc519a4319ce01a6b8dceddb8ab",
+  "self_check": {
+    "boxes": 4,
+    "image": "09",
+    "fixed": 0
+  },
+  "manifest_in_archive": false,
+  "rows": [
+    {
+      "name": "04_crack_church_wall",
+      "image_sha256": "e761ef68c86ec1ee839631466ece04dd3d5865ad0b091449ae7f32597175e0d9",
+      "label_sha256": "06ad752c52066cf6a48f9e27b1a51256293425aa6866bc825933a1e76b453577",
+      "exif_orientation": 1,
+      "display_size": [
+        2464,
+        1632
+      ],
+      "boxes": 2,
+      "status": "pending",
+      "split": null,
+      "observation": "Hai khung bám theo vết nứt cạnh cửa sổ.",
+      "feedback": "Kiểm tra chỗ nối giữa hai khung và phân biệt với mạch đá. Bổ sung liên kết nguồn và giấy phép.",
+      "source_url": null,
+      "author": null,
+      "license": null,
+      "license_url": null
+    },
+    {
+      "name": "05_crack_mountainscape",
+      "image_sha256": "15595ae8c820bce18f861a3beda214274faddaaeab54cfb13cec014d76012310",
+      "label_sha256": "28228f5a47bbf10c1f26d2bc503a1bf87fd1fe85a7f52fbe6404825c07295413",
+      "exif_orientation": 1,
+      "display_size": [
+        816,
+        612
+      ],
+      "boxes": 5,
+      "status": "pending",
+      "split": null,
+      "observation": "Năm khung đánh dấu các đoạn chính. Một số nhánh mảnh chạy tiếp ở nửa phải.",
+      "feedback": "Rà đoạn nối giữa khung 1 và 3, nhánh bên phải và cuối khung 4. Tách đường rạn khỏi vệt bẩn.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cracks_in_wall_form_mountainscape.jpg",
+      "author": "Jidanni",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "06_damp_rising_damp",
+      "image_sha256": "eca262206eb764b2f29c8d9dcd84abb86a40e64ebcfc1122b78cf1b0f87f7ccc",
+      "label_sha256": "8f7c338c01dd97f54fc5cf156d18839b1da4eb62010ee294eecfa197ab6bc0ea",
+      "exif_orientation": 1,
+      "display_size": [
+        2080,
+        1560
+      ],
+      "boxes": 3,
+      "status": "duplicate",
+      "split": null,
+      "observation": "Trùng cảnh với s02_014 ở val. P2 khoanh ba mảng rời, bản thử khoanh một dải.",
+      "feedback": "Đối chiếu ba vùng với khung cũ. Chỉ giữ một phiên bản sau khi thống nhất ranh giới và dấu hiệu ẩm.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rising-damp.jpg",
+      "author": "Kebabknight",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "reference_id": "s02_014",
+      "reference_group": "kebabknight_rising_damp",
+      "reference_split": "val",
+      "reference_boxes": [
+        "1 0.500000 0.551515 1.000000 0.443636"
+      ]
+    },
+    {
+      "name": "07_damp_mold_wall",
+      "image_sha256": "fa689fdb8e9a1a3e778fc480783d59850020987379c6ca0cd287e738eb246cd1",
+      "label_sha256": "56149f5ffba2c28ee7a58f3a5cc822c495a48e1510f12cebfc67d593ede22183",
+      "exif_orientation": 6,
+      "display_size": [
+        3240,
+        4320
+      ],
+      "boxes": 3,
+      "status": "pending",
+      "split": null,
+      "observation": "Ảnh dọc sau khi xoay 90° theo EXIF. Có các đốm sẫm dọc góc tường và sát nền.",
+      "feedback": "Phân biệt mốc với vết ố. Kiểm tra mép trần và vùng sát chân tường trước khi chốt lớp 1.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mold_on_wall2.jpg",
+      "author": "שי אבידן",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "name": "08_peeling_derelict_house",
+      "image_sha256": "d2a951fada450c5a9204a6f4c6b5ae24577ad3cdfc352435b85f6e524bbd2315",
+      "label_sha256": "f1e40373d7d5df6d448fcb45ab8fa370d34359e2b1553358632706fe39a794e8",
+      "exif_orientation": 1,
+      "display_size": [
+        640,
+        494
+      ],
+      "boxes": 2,
+      "status": "pending",
+      "split": null,
+      "observation": "Hai khung đánh dấu vùng bong trên tường phải và phần tường phía trên lò sưởi.",
+      "feedback": "Rà các mảng rời bên trái và mép phải ngoài khung 1. Không gán phần tường sáng nếu chưa thấy mất lớp phủ.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Derelict_house_(peeling_paint)_-_geograph.org.uk_-_4351742.jpg",
+      "author": "Evelyn Simak / Geograph",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "name": "09_peeling_garage_door",
+      "image_sha256": "95f85ba8430eeed749990052fc31b257206af1df52b1a7d1fe5359a77d246b96",
+      "label_sha256": "590861bc78435494d2d3abc7a7571f8a4d5a6e006b0c14e6df7370b61daa03a5",
+      "exif_orientation": 1,
+      "display_size": [
+        800,
+        533
+      ],
+      "boxes": 4,
+      "status": "excluded",
+      "split": null,
+      "observation": "Bề mặt là cửa gara, nằm ngoài phạm vi tường của dự án.",
+      "feedback": "Giữ làm ví dụ ngoài phạm vi. Không chuyển thành ảnh nền. Đề nghị thay bằng ảnh tường bong sơn.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Peeling_Paint_2_UK.jpg",
+      "author": "Si Griffiths",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ]
+}

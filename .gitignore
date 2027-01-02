@@ -45,6 +45,13 @@ test-results/
 data/**
 !data/README.md
 !data/classes.txt
+!data/s02/
+!data/s02/*.csv
+!data/s02/*.json
+!data/s02/*.md
+!data/s02/demo_labels/
+!data/s02/demo_labels/*.txt
+!data/s02/demo_labels/README.md
 ai/data/raw/*
 !ai/data/raw/.gitkeep
 ai/data/processed/*
@@ -105,3 +112,6 @@ latex/build/
 .DS_Store
 Thumbs.db
 desktop.ini
+/Lo_02/
+/SkyInspect*.zip
+/ai/data/candidate_staging/

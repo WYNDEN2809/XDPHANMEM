@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyInspect · Rà nhãn 02-B</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#132b3d;font:15px/1.55 system-ui,sans-serif}
+header{background:#102838;color:#fff;padding:14px max(4vw,(100% - 1340px)/2);display:flex;align-items:center;gap:12px}
+header b{font-size:18px;letter-spacing:-.5px}header small{color:#b1ccd6;margin-left:auto}
+header svg{width:30px;color:#58d8bf}
+main{width:min(92%,1340px);margin:22px auto 40px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(23px,2.4vw,32px);letter-spacing:-.9px}
+h2{font-size:19px;letter-spacing:-.3px}
+.intro,.tools,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sub,footer{color:#516676;font-size:14px} .stats{font-weight:600;background:#deebef;padding:7px 14px;border-radius:9px}
+nav{margin:20px 0 16px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+button{background:white;color:inherit;border:1px solid #d1dfe4;border-radius:10px;cursor:pointer;font:inherit;line-height:1.35;text-align:left;padding:11px 13px}
+button:hover{border-color:#00806f}button:focus-visible,input:focus-visible{outline:3px solid #27af9d}
+button span{display:block;font-size:12px;color:#506675;margin-top:4px}
+button[aria-pressed=true]{color:white;background:#00695f;border-color:#00695f}
+button[aria-pressed=true] span{color:#d4f4ee}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+article,aside{background:white;border:1px solid #dbe4e9;border-radius:14px;overflow:hidden}
+.tools{padding:12px 16px;font-size:14px}
+.tools label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+label[hidden]{display:none}
+input{width:17px;height:17px;accent-color:#007569}
+.tools b{margin-right:auto}
+#stage{background:#112331;display:grid;place-items:center;padding:14px;min-height:320px}
+figure{position:relative;max-width:100%}
+figure img{width:100%;display:block}
+figure svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+rect{vector-effect:non-scaling-stroke;fill:none;stroke-width:2.3}
+.base{stroke:#69f2ff;stroke-dasharray:9 4}
+.line{stroke:#ffcc47}
+.shadow{stroke:#111a;stroke-width:4.5}
+aside{padding:20px;display:flex;flex-direction:column;gap:14px}
+aside p{margin-top:5px}
+small,footer{font-size:13px}
+aside small{color:#557281;letter-spacing:1px;font-size:11px;font-weight:bold}
+#state{font-size:13px;align-self:start;border-radius:6px;padding:5px 11px;background:#fff1d2;color:#754405;font-weight:650}
+#state.duplicate{background:#e0ebfc;color:#224a80}#state.excluded{background:#ffe5e2;color:#922b1f}
+#name{font:13px/1.5 monospace;overflow-wrap:anywhere;color:#506778}
+#identity{border-top:1px solid #e0e6eb;padding-top:12px;font-size:13px}
+a{color:#00685f}footer{margin-top:16px}
+#legend{display:flex;align-items:center;gap:10px;padding:11px 16px;color:#38505f;font-size:13px;flex-wrap:wrap}
+#legend span{width:18px;border-top:4px solid #e8aa00}#legend i{border-top:3px dashed #0b98b2;width:18px}
+#size{margin-left:auto}
+@media(max-width:940px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,1fr)}aside{gap:10px}}
+@media(max-width:580px){header small{display:none}nav{grid-template-columns:repeat(2,1fr);gap:6px}button{padding:8px;font-size:14px}
+#stage{min-height:0;padding:6px}.tools{gap:6px;padding:9px}main{margin-top:12px}.tools b{width:100%}}
+</style>
+<header>
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M2 12V3h9M21 3h9v9M2 20v9h9M21 29h9v-9M8 16l5 5 11-11"/></svg>
+<b>SkyInspect</b><span> / S02</span><small>G1 · Kiểm tra dữ liệu YOLO</small></header>
+<main>
+<div class="intro"><div><h1>Đối chiếu nhãn lô 02-B</h1>
+<p class="sub">Nguyễn Huy Đức (P2) cung cấp và gán nhãn · 25/12/2026</p></div>
+<div class="stats">6 ảnh · 19 khung · Chưa đưa vào các tập</div></div>
+<nav aria-label="Chọn ảnh"></nav>
+<div class="layout">
+<article>
+<div class="tools"><b id="title"></b>
+<label><input type="checkbox" id="boxes" checked> Khung P2</label>
+<label id="old"><input type="checkbox" id="ref" checked> Khung cũ 014</label>
+</div>
+<div id="stage"><figure><img id="photo" alt=""><svg id="annotations" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></figure></div>
+<div id="legend"><span></span>Nhãn P2 <i id="dash"></i><div id="compare">s02_014 · val</div><div id="size"></div></div>
+</article>
+<aside aria-live="polite">
+<div id="state"></div>
+<div><h2 id="category"></h2><div id="name"></div></div>
+<div><small>QUAN SÁT</small><p id="note"></p></div>
+<div><small>PHẢN HỒI ĐỀ XUẤT</small><p id="feedback"></p></div>
+<div id="identity"><small>NGUỒN ĐỐI CHIẾU</small><p id="source"></p></div>
+</aside>
+</div>
+<footer>0 · Nứt (7) &nbsp; / &nbsp; 1 · Nghi ẩm, thấm (6) &nbsp; / &nbsp; 2 · Bong sơn (6)<br>
+Dùng phím ← → để chuyển ảnh. Ảnh xem trước đã thu nhỏ, xoay theo EXIF và bỏ siêu dữ liệu. Lớp khung hiển thị riêng.
+Các liên kết nguồn dùng để đối chiếu, cần kiểm tra với manifest của P2. Bản rà này chưa có xác nhận của P3 và P4.</footer>
+</main>
+<script>
+const rows=/*RECEIPT*/;
+const el=id=>document.getElementById(id);
+const titles=['Tường đá','Vết rạn','Chân tường','Góc tường','Tường hồng','Cửa gara'];
+const states={pending:'Chờ rà soát',duplicate:'Trùng cảnh · Giữ riêng',excluded:'Ngoài phạm vi'};
+const classes=['Nứt','Nghi ẩm hoặc thấm','Bong sơn'];
+let current=0;
+function draw(){
+  const row=rows[current],svg=el('annotations');svg.replaceChildren();
+  function layer(lines,style){
+    for(const line of lines){
+      const [,x,y,w,h]=line.split(/\s+/).map(Number);
+      for(const cls of ['shadow',style]){
+        const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        for(const [attr,val] of Object.entries({x:x-w/2,y:y-h/2,width:w,height:h,class:cls}))rect.setAttribute(attr,val);
+        svg.append(rect);
+      }
+    }
+  }
+  if(row.reference_boxes && el('ref').checked)layer(row.reference_boxes,'base');
+  if(el('boxes').checked)layer(row.labels,'line');
+}
+function link(href,title){
+  const a=document.createElement('a');a.href=href;a.textContent=title;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function select(idx){
+  current=idx;
+  const r=rows[idx],code=r.name.slice(0,2);
+  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+  el('title').textContent='Ảnh '+code+' · '+r.labels.length+' khung';
+  el('category').textContent=classes[Number(r.labels[0][0])];
+  el('name').textContent=r.name+'.jpg';
+  el('state').textContent=states[r.status]; el('state').className=r.status;
+  el('note').textContent=r.observation;el('feedback').textContent=r.feedback;
+  el('size').textContent=r.display_size.join(' × ')+' px';
+  for(const id of ['old','dash','compare'])el(id).hidden=!r.reference_boxes;
+  const [w,h]=r.display_size;
+  document.querySelector('figure').style.width='min(100%, '+(62*w/h)+'vh, '+w+'px)';
+  el('photo').alt=titles[idx];el('photo').src='data:image/jpeg;base64,'+r.jpeg;
+  if(r.source_url)el('source').replaceChildren(link(r.source_url,r.author),' · ',link(r.license_url,r.license));
+  else el('source').textContent='Thiếu thông tin ghi công và giấy phép cho ảnh 04.';
+  draw();
+}
+rows.forEach((r,i)=>{
+  const b=document.createElement('button'),info=document.createElement('span');
+  b.textContent=r.name.slice(0,2)+' · '+titles[i];info.textContent=r.boxes+' khung';
+  b.append(info);b.onclick=()=>select(i);document.querySelector('nav').append(b);
+});
+el('boxes').onchange=draw; el('ref').onchange=draw;
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select((current+(e.key==='ArrowRight'?1:-1)+rows.length)%rows.length)}
+});
+select(0);
+</script></html>

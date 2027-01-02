@@ -1,0 +1,39 @@
+{
+  "snapshot_integrity": "PASS",
+  "splits": {
+    "train": {
+      "images": 5,
+      "boxes": {
+        "crack": 2,
+        "damp_seepage": 2,
+        "paint_peeling": 1
+      },
+      "background": 1,
+      "missing_classes": []
+    },
+    "val": {
+      "images": 4,
+      "boxes": {
+        "crack": 8,
+        "damp_seepage": 1,
+        "paint_peeling": 5
+      },
+      "background": 1,
+      "missing_classes": []
+    },
+    "test": {
+      "images": 3,
+      "boxes": {
+        "crack": 4,
+        "damp_seepage": 4,
+        "paint_peeling": 7
+      },
+      "background": 0,
+      "missing_classes": []
+    }
+  },
+  "approved_pairs": 0,
+  "cross_split_dhash_flags": [],
+  "cross_split_pairs_checked": 47,
+  "note": "dHash flags are heuristic only; no flag does not prove independence. Pilot is unapproved, no training."
+}

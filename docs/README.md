@@ -58,7 +58,7 @@ Thư mục `docs/` lưu toàn bộ tài liệu kỹ thuật theo quy trình ph�
 | Tuần 1 | `T01-P5` | P5 | Phác luồng màn hình (`ui_flow.md`) và danh sách trường API ban đầu | Chưa bắt đầu |
 | Tuần 2 | `T02-P1` | P1 | Viết `SRS.md` bản 1, `architecture.md`, `erd.puml`, `database_schema.md`, sơ đồ UML cơ bản | Chưa bắt đầu |
 | Tuần 2 | `T02-P2` | P2 | Dựng `infra/docker-compose.yml`, CI, đo VRAM máy 4 GB (`docs/test/benchmark/`) | Chưa bắt đầu |
-| Tuần 2 | `T02-P3` | P3 | Chuẩn hóa dữ liệu công khai và quy tắc chia tập (`ai_training_design.md`) | Chưa bắt đầu |
+| Tuần 2 | `T02-P3` | P3 | Chuẩn hóa dữ liệu công khai và quy tắc chia tập (`ai_training_design.md`) | Đã có bộ thử, chờ P4 |
 | Tuần 2 | `T02-P4` | P4 | Chạy Qwen + `bge-m3` + ChromaDB cục bộ, đo thời gian/bộ nhớ (`docs/test/benchmark/`) | Chưa bắt đầu |
 | Tuần 2 | `T02-P5` | P5 | Dựng màn hình đăng nhập & bộ chọn công trình/tường/đợt bằng dữ liệu mẫu | Chưa bắt đầu |
 
